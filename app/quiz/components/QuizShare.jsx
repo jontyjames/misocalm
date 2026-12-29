@@ -7,7 +7,7 @@ const SHARE_TEXT = 'I just took this misophonia self-assessment. If certain soun
 const SHARE_URL = 'https://misocalm.app/quiz';
 
 /**
- * Share prompt after email submitted
+ * Share prompt under the result
  */
 export default function QuizShare() {
   const [copied, setCopied] = useState(false);

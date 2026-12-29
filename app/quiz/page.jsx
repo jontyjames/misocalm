@@ -1,9 +1,8 @@
 /**
  * /quiz — Misophonia Self-Assessment
- * Public lead generation page. No auth required.
+ * Public page. No account or email needed.
  */
 
-import { Suspense } from 'react';
 import { Starfield } from '@/components/composed';
 import QuizClient from './QuizClient';
 
@@ -39,9 +38,7 @@ export default function QuizPage() {
   return (
     <>
       <Starfield />
-      <Suspense>
-        <QuizClient />
-      </Suspense>
+      <QuizClient />
     </>
   );
 }
