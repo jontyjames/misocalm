@@ -3,6 +3,7 @@
  */
 
 import { NextResponse } from 'next/server';
+import { PAID_PLAN_OPEN } from '@/lib/constants';
 import { getStripe, PLANS } from '@/lib/stripe';
 import { createClient } from '@supabase/supabase-js';
 
@@ -12,6 +13,10 @@ const supabaseAdmin = createClient(
 );
 
 export async function POST(request) {
+  if (!PAID_PLAN_OPEN) {
+    return NextResponse.json({ error: 'The paid plan is not open yet' }, { status: 503 });
+  }
+
   try {
     const stripe = getStripe();
 

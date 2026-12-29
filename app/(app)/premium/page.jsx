@@ -14,7 +14,7 @@ import { useAuthGuard } from '@/hooks';
 import { supabase } from '@/services/supabase';
 import { AppLayout } from '@/components/composed';
 import { RouteSkeleton } from '@/components/composed/skeletons';
-import { ROUTES } from '@/lib/constants';
+import { PAID_PLAN_OPEN, ROUTES } from '@/lib/constants';
 import { SACRED_GLASS_CLASSES, GLASS_HIGHLIGHT_STYLE } from '@/lib/sacredGlass';
 
 const FEATURES = [
@@ -178,6 +178,10 @@ function PremiumContent() {
               {manageLoading ? 'Preparing your portal...' : 'Manage subscription'}
             </button>
           </div>
+        ) : !PAID_PLAN_OPEN ? (
+          <p className="text-sm text-slate-200 font-light text-center leading-relaxed">
+            The paid plan isn&apos;t open yet. Everything free is ready for you now.
+          </p>
         ) : (
           <>
             <button

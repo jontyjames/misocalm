@@ -105,6 +105,10 @@ export const TOOL_CATEGORIES = [
   { value: 'communication', label: 'Communication', color: 'amber' },
 ];
 
+// The paid plan. Open it only when a test payment has gone all the way through
+// and unlocked the account.
+export const PAID_PLAN_OPEN = false;
+
 // External URLs
 export const EXTERNAL_URLS = {
   SKOOL_COMMUNITY: 'https://www.skool.com/thriving-with-misophonia-2311',

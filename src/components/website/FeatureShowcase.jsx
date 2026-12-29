@@ -35,9 +35,9 @@ const FEATURES = [
   },
   {
     icon: MessageCircle,
-    title: 'AI chat (paid plan)',
+    title: 'AI chat (coming later)',
     description:
-      'A space to talk through a hard moment. It is AI, not a person, and it is part of the paid plan.',
+      'A space to talk through a hard moment. It is AI, not a person. It will be part of a paid plan, which isn\'t open yet.',
     accent: 'cyan',
   },
   {
