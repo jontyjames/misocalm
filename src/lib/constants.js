@@ -4,6 +4,7 @@
 
 // API & Timeouts
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || '';
+export const SAVE_FAILED_MESSAGE = 'That did not save. What you wrote is still here, so you can try again when ready.';
 export const API_TIMEOUT = 10000; // 10 seconds for Supabase calls
 export const DEBOUNCE_DELAY = 233; // Fibonacci: fib-move
 

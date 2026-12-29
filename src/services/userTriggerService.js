@@ -61,9 +61,9 @@ export const userTriggerService = {
       // First, get or create triggers by name
       const triggerIds = [];
 
-      for (const name of validNames) {
+      for (const name of new Set(validNames)) {
         // Check if trigger exists (system or user's custom)
-        const { data: existing } = await db.query((supabase) =>
+        const { data: existing, error: lookupError } = await db.query((supabase) =>
           supabase
             .from('triggers')
             .select('id')
@@ -71,6 +71,7 @@ export const userTriggerService = {
             .or(`user_id.is.null,user_id.eq.${userId}`)
             .limit(1)
         );
+        if (lookupError) return { error: lookupError };
 
         if (existing && existing.length > 0) {
           triggerIds.push(existing[0].id);
@@ -82,35 +83,37 @@ export const userTriggerService = {
             user_id: userId,
           });
 
-          if (createError) {
-            console.error('Failed to create trigger:', createError);
-            continue;
-          }
+          if (createError) return { error: createError };
           if (newTrigger && newTrigger[0]) {
             triggerIds.push(newTrigger[0].id);
           }
         }
       }
 
-      // Delete existing user_triggers for this user
-      await db.query((supabase) =>
-        supabase.from('user_triggers').delete().eq('user_id', userId)
-      );
-
-      // Batch insert new user_triggers
+      // Add the new list before clearing the old one, so a dropped connection
+      // part way through never leaves someone with an empty list
       if (triggerIds.length > 0) {
         const rows = triggerIds.map((triggerId) => ({
           user_id: userId,
           trigger_id: triggerId,
         }));
         const { error: insertError } = await db.query((supabase) =>
-          supabase.from('user_triggers').insert(rows)
+          supabase.from('user_triggers').upsert(rows, {
+            onConflict: 'user_id,trigger_id',
+            ignoreDuplicates: true,
+          })
         );
-        if (insertError) {
-          console.error('Failed to insert user_triggers:', insertError);
-          return { error: insertError };
-        }
+        if (insertError) return { error: insertError };
       }
+
+      // Then remove whatever is no longer chosen
+      const { error: removeError } = await db.query((supabase) => {
+        const remove = supabase.from('user_triggers').delete().eq('user_id', userId);
+        return triggerIds.length > 0
+          ? remove.not('trigger_id', 'in', `(${triggerIds.join(',')})`)
+          : remove;
+      });
+      if (removeError) return { error: removeError };
 
       return { error: null };
     } catch (err) {

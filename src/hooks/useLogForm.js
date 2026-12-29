@@ -8,7 +8,7 @@ import { useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { triggerLogService } from '@/services';
-import { ROUTES, TIME_OF_DAY_OPTIONS, BODY_RESPONSE_OPTIONS } from '@/lib/constants';
+import { ROUTES, SAVE_FAILED_MESSAGE, TIME_OF_DAY_OPTIONS, BODY_RESPONSE_OPTIONS } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
 
 // Re-export from constants for backward compat
@@ -97,7 +97,7 @@ export function useLogForm(userId) {
     });
 
     if (saveError) {
-      setError(saveError);
+      setError(SAVE_FAILED_MESSAGE);
       setSaving(false);
       submittingRef.current = false;
       return;

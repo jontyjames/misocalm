@@ -9,6 +9,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { triggerLogService } from '@/services';
 import { buildCheckInSuccessRoute, normalizeCheckInOrigin, normalizeCheckInSource } from '@/lib/checkInContext';
 import { track, EVENTS } from '@/lib/analytics';
+import { SAVE_FAILED_MESSAGE } from '@/lib/constants';
 
 export function useCheckInForm(userId, source = null, origin = null) {
   const router = useRouter();
@@ -44,13 +45,13 @@ export function useCheckInForm(userId, source = null, origin = null) {
     });
 
     if (saveError) {
-      setError(saveError);
+      setError(SAVE_FAILED_MESSAGE);
       setSaving(false);
       return;
     }
 
     if (!data?.length) {
-      setError('Something went wrong saving your check-in. You can try again when ready.');
+      setError(SAVE_FAILED_MESSAGE);
       setSaving(false);
       return;
     }

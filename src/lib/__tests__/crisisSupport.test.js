@@ -20,6 +20,11 @@ describe('crisis support', () => {
     expect(read('app', '(cosmic)', 'onboarding', 'first-practice', 'page.jsx')).toContain('ROUTES.RESOURCES');
   });
 
+  it('never sends someone who asked for support to a locked page', () => {
+    const support = read('app', '(app)', 'log', 'support', 'page.jsx');
+    expect(support).toMatch(/PAID_PLAN_OPEN\s*\?[\s\S]*ROUTES\.CHAT[\s\S]*:[\s\S]*ROUTES\.RESOURCES/);
+  });
+
   it('is on the offline page', () => {
     const offline = read('public', 'offline.html');
     CRISIS_LINES.forEach((line) => {

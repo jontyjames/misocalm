@@ -7,12 +7,12 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Wind, Heart, MessageCircle, X } from 'lucide-react';
+import { Wind, Heart, MessageCircle, Phone, X } from 'lucide-react';
 import { useAuthGuard } from '@/hooks';
 import { Button, Card } from '@/components/ui';
 import { AppLayout } from '@/components/composed';
 import { RouteSkeleton } from '@/components/composed/skeletons';
-import { ROUTES } from '@/lib/constants';
+import { PAID_PLAN_OPEN, ROUTES } from '@/lib/constants';
 import { ROUTE_CONTEXT, withRouteContext } from '@/lib/routeContext';
 
 const supportOptions = [
@@ -32,14 +32,25 @@ const supportOptions = [
     iconColor: 'text-pink-400',
     href: null, // Shows inline
   },
-  {
-    icon: MessageCircle,
-    title: 'Talk to AI',
-    description: 'Chat with Miso for personalized support',
-    iconBg: 'bg-purple-500/20 border-purple-500/30',
-    iconColor: 'text-purple-400',
-    href: ROUTES.CHAT,
-  },
+  // The chat is part of the paid plan. While that is closed, never send
+  // someone who asked for help to a locked page.
+  PAID_PLAN_OPEN
+    ? {
+      icon: MessageCircle,
+      title: 'Talk to AI',
+      description: 'Chat with Miso for personalized support',
+      iconBg: 'bg-purple-500/20 border-purple-500/30',
+      iconColor: 'text-purple-400',
+      href: ROUTES.CHAT,
+    }
+    : {
+      icon: Phone,
+      title: 'Talk to a Person',
+      description: 'Helplines you can call or text',
+      iconBg: 'bg-purple-500/20 border-purple-500/30',
+      iconColor: 'text-purple-400',
+      href: ROUTES.RESOURCES,
+    },
 ];
 
 const mantras = [

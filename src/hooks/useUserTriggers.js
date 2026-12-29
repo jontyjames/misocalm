@@ -24,7 +24,7 @@ export function useUserTriggers(userId) {
       let usingDefaults = true;
 
       if (dbTriggers && dbTriggers.length > 0) {
-        allTriggers = dbTriggers.map(t => t.name);
+        allTriggers = [...new Set(dbTriggers.map(t => t.name))];
         usingDefaults = false;
       } else {
         try {

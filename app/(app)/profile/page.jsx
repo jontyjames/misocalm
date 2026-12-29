@@ -16,6 +16,7 @@ import { Button } from '@/components/ui';
 import { AppLayout } from '@/components/composed';
 import { ProfileSkeleton } from '@/components/composed/skeletons';
 import { ROUTES, EXTERNAL_URLS } from '@/lib/constants';
+import { toLocalDateStr } from '@/lib/dateUtils';
 import { getPracticesCompleted } from '@/lib/practiceCount';
 
 const IMPACT_LABELS = {
@@ -69,7 +70,7 @@ export default function ProfilePage() {
       });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      const date = new Date().toISOString().slice(0, 10);
+      const date = toLocalDateStr();
 
       link.href = url;
       link.download = `misocalm-data-${date}.json`;

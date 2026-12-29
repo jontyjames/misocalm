@@ -68,7 +68,7 @@ export default function Modal({
           relative w-[calc(100%-2rem)] ${sizes[size]}
           bg-slate-900 border border-slate-800
           rounded-2xl shadow-2xl shadow-black/50
-          p-6 mx-4
+          p-6 mx-4 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain
           animate-in fade-in zoom-in-95 duration-[233ms]
         `}
       >

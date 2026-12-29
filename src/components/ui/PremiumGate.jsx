@@ -8,7 +8,7 @@
 import { useRouter } from 'next/navigation';
 import { Sparkles } from 'lucide-react';
 import { usePremiumContext } from '@/context/PremiumContext';
-import { ROUTES } from '@/lib/constants';
+import { PAID_PLAN_OPEN, ROUTES } from '@/lib/constants';
 import { SACRED_GLASS_CLASSES } from '@/lib/sacredGlass';
 
 export default function PremiumGate({ children, feature = 'this feature' }) {
@@ -36,7 +36,9 @@ export default function PremiumGate({ children, feature = 'this feature' }) {
       </h2>
 
       <p className="text-sm text-slate-300 font-light mb-8 max-w-xs">
-        {feature} is available with MisoCalm Premium. More tools, more space, more support on your journey.
+        {PAID_PLAN_OPEN
+          ? `${feature} is available with MisoCalm Premium. More tools, more space, more support on your journey.`
+          : 'This part is still being built. Everything open in MisoCalm today is free to use.'}
       </p>
 
       <button
