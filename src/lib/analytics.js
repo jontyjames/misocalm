@@ -80,6 +80,16 @@ function uuid() {
   });
 }
 
+/**
+ * Test browsers and crawlers open the front page all day.
+ * Leave them out so the counts are about people.
+ */
+export function isRobot(nav = IS_BROWSER ? navigator : null) {
+  if (!nav) return false;
+  return Boolean(nav.webdriver)
+    || /bot\b|crawl|spider|headless|lighthouse|screenshot|prerender/i.test((nav.userAgent || '').replace(/cubot/gi, '')); // Cubot makes phones
+}
+
 function getDeviceType() {
   if (!IS_BROWSER) return 'unknown';
   const ua = navigator.userAgent;
@@ -207,6 +217,11 @@ class Analytics {
 
     if (!IS_BROWSER) return;
 
+    if (isRobot()) {
+      this.enabled = false;
+      return;
+    }
+
     // Persistent anonymous ID (survives across sessions, links pre-login journey)
     this.anonymousId = localStorage.getItem(STORAGE_KEY_ANON_ID);
     if (!this.anonymousId) {
@@ -306,11 +321,13 @@ class Analytics {
   // ── Identity ────────────────────────────────────────────
 
   identify(userId) {
+    if (!this.enabled) return;
     this.userId = userId;
     this._touchSession();
   }
 
   reset() {
+    if (!this.enabled) return;
     this.userId = null;
     this._touchSession();
   }
@@ -366,7 +383,7 @@ class Analytics {
   // ── Flush (send to server) ──────────────────────────────
 
   async flush() {
-    if (!IS_BROWSER || this._flushing) return;
+    if (!this.enabled || !IS_BROWSER || this._flushing) return;
     this._flushing = true;
 
     try {
