@@ -1,6 +1,11 @@
 # MisoCalm Current Status
 
-Last verified: 2026-06-24
+Last verified: 2026-06-24. **Out of date in places. Updated 2026-12-29:**
+
+- The paid plan is closed (`PAID_PLAN_OPEN` in `src/lib/constants.js`) until a test payment has gone all the way through
+- The chat uses `claude-haiku-5-5`. It has unit tests but has not been tried with a live reply
+- `/resources` opens without an account. The offline page is `public/offline.html`
+- Tests: 54 files, 252 tests
 
 This is the operational source of truth for what is actually ready, what is unfinished, and what should happen next.
 

@@ -17,7 +17,7 @@ npm install
 3. Copy and paste the contents of `supabase/migrations/001_initial_schema.sql`
 4. Run the SQL to create tables and seed data
 
-**Important:** RLS is disabled for MVP. Add security policies before production.
+Then run the other files in `supabase/migrations/` in order. They switch on row level security, so people can only read their own rows.
 
 ### 3. Verify Environment Variables
 
@@ -109,7 +109,7 @@ Key colors:
 - Secondary: Cyan 400 `#22d3ee`
 - Accent: Purple 400 `#a78bfa`
 
-See `spec-sheet.md.md` for full design specifications.
+See `SPEC-SHEET.md` for full design specifications.
 
 ## Development Notes
 

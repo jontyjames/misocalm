@@ -1,5 +1,7 @@
 # Experience Architecture Specification
 
+> **History (noted 2026-12-29).** The original plan. Some files it names were never made or have since moved. The code in `app/(app)/tools/experiences/` is what is real.
+
 > The nervous system learns through direct felt experience, not instruction.
 > A breathing exercise is a feature. Watching your own sound bloom into colour,
 > fill the space, and dissolve back to silence while a single dot remains
