@@ -11,7 +11,7 @@ import { useAuthGuard } from '@/hooks';
 import { AppLayout } from '@/components/composed';
 import { PageHeader } from '@/components/ui';
 import { RouteSkeleton } from '@/components/composed/skeletons';
-import { ROUTES } from '@/lib/constants';
+import { EXTERNAL_URLS, ROUTES } from '@/lib/constants';
 import { SACRED_GLASS_STATIC_CLASSES, SACRED_GLASS_CLASSES } from '@/lib/sacredGlass';
 
 function ExtLink({ href, children, className = '' }) {
@@ -187,7 +187,7 @@ export default function ResourcesPage() {
                 </p>
               </li>
               <li>
-                <ExtLink href="https://www.skool.com/thriving-with-misophonia">
+                <ExtLink href={EXTERNAL_URLS.SKOOL_COMMUNITY}>
                   <span className="font-light">Thriving With Misophonia Community</span>
                 </ExtLink>
                 <p className="text-sm text-slate-300 font-light mt-0.5">

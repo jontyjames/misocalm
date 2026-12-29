@@ -6,6 +6,7 @@
 
 import Link from 'next/link';
 import { articles } from '@/lib/articleData';
+import { EXTERNAL_URLS } from '@/lib/constants';
 import { SACRED_GLASS_PILL_CLASSES } from '@/lib/sacredGlass';
 
 export default function WebsiteFooter() {
@@ -86,7 +87,7 @@ export default function WebsiteFooter() {
             <ul className="space-y-2 mb-8">
               <li>
                 <a
-                  href="https://www.skool.com/thriving-with-misophonia"
+                  href={EXTERNAL_URLS.SKOOL_COMMUNITY}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-slate-400 hover:text-slate-200 transition-colors duration-[233ms] font-light"

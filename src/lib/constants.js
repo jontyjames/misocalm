@@ -107,7 +107,7 @@ export const TOOL_CATEGORIES = [
 
 // External URLs
 export const EXTERNAL_URLS = {
-  SKOOL_COMMUNITY: 'https://www.skool.com/thriving-with-misophonia',
+  SKOOL_COMMUNITY: 'https://www.skool.com/thriving-with-misophonia-2311',
 };
 
 // Routes

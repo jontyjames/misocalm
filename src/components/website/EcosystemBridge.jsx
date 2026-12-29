@@ -7,7 +7,7 @@
 
 import Link from 'next/link';
 import ScrollReveal from './ScrollReveal';
-import { FIBONACCI_TIMING } from '@/lib/constants';
+import { EXTERNAL_URLS, FIBONACCI_TIMING } from '@/lib/constants';
 import { GLASS_HIGHLIGHT_STYLE } from '@/lib/sacredGlass';
 
 function GlassColumn({ children, borderClass = 'border-white/[0.18]', bg, shadow }) {
@@ -95,7 +95,7 @@ export default function EcosystemBridge() {
               <span className="text-xs text-violet-300 font-light tracking-wide uppercase mb-3">Community</span>
               <h3 className="text-xl text-white mb-3" style={JOSEFIN}>Thriving With Misophonia</h3>
               <BulletList items={TWM_FEATURES} dotColor="text-violet-400" />
-              <a href="https://www.skool.com/thriving-with-misophonia" target="_blank" rel="noopener noreferrer" className={`${GLASS_BTN} border border-violet-400/30 hover:border-violet-400/50`} style={{ ...JOSEFIN, background: 'linear-gradient(160deg, rgba(139,92,246,0.15) 0%, rgba(139,92,246,0.05) 30%, rgba(99,102,241,0.08) 100%)', width: 'fit-content' }}>
+              <a href={EXTERNAL_URLS.SKOOL_COMMUNITY} target="_blank" rel="noopener noreferrer" className={`${GLASS_BTN} border border-violet-400/30 hover:border-violet-400/50`} style={{ ...JOSEFIN, background: 'linear-gradient(160deg, rgba(139,92,246,0.15) 0%, rgba(139,92,246,0.05) 30%, rgba(99,102,241,0.08) 100%)', width: 'fit-content' }}>
                 Learn more
               </a>
             </GlassColumn>

@@ -10,6 +10,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { getRelatedArticles } from '@/lib/articleData';
+import { EXTERNAL_URLS } from '@/lib/constants';
 import { useReducedMotion } from '@/hooks';
 
 export default function ArticleLayout({ children, slug }) {
@@ -130,7 +131,7 @@ export default function ArticleLayout({ children, slug }) {
                 </Link>
                 <span className="hidden sm:inline text-slate-600">&middot;</span>
                 <a
-                  href="https://www.skool.com/thriving-with-misophonia"
+                  href={EXTERNAL_URLS.SKOOL_COMMUNITY}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-violet-300 hover:text-violet-200 transition-colors duration-[233ms] text-sm font-light"
