@@ -1,6 +1,6 @@
 /**
  * EcosystemBridge — Side-by-side comparison: free app vs TWM community.
- * Dual funnel: free app (lead magnet) + TWM community ($47/month).
+ * The community is free to join. The full course and the live sessions are for paid members.
  */
 
 'use client';
@@ -44,14 +44,14 @@ function BulletList({ items, dotColor }) {
 const FREE_FEATURES = [
   'Breathwork and somatic tools',
   'Trigger journal and check-ins',
-  'AI companion',
+  'Crisis support, no account needed',
   'Guided meditative experiences',
 ];
 
 const TWM_FEATURES = [
-  'Live group sessions and Q&A',
-  'Structured courses and workshops',
-  'Community of people who understand',
+  'A free community of people who understand',
+  'The first stage of the course, free',
+  'The full course and live sessions, for paid members',
   'Direct support from someone who lives with it',
 ];
 

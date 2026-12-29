@@ -14,6 +14,7 @@ export default function AnimatedCounter({
   value,
   suffix = '',
   prefix = '',
+  decimals = 0,
   duration = FIBONACCI_TIMING.ceremony,
   className = '',
 }) {
@@ -22,14 +23,14 @@ export default function AnimatedCounter({
 
   const animate = useCallback(() => {
     const start = performance.now();
-    const numericValue = parseInt(value, 10);
+    const numericValue = Number(value);
 
     function step(now) {
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
       // Ease-out cubic for natural deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.round(eased * numericValue));
+      setDisplayValue(eased * numericValue);
       if (progress < 1) requestAnimationFrame(step);
     }
 
@@ -42,7 +43,7 @@ export default function AnimatedCounter({
 
   return (
     <span ref={ref} className={className}>
-      {prefix}{displayValue.toLocaleString()}{suffix}
+      {prefix}{displayValue.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}
     </span>
   );
 }

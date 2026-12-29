@@ -16,7 +16,7 @@ const FEATURES = [
     icon: Wind,
     title: 'Breathwork tools',
     description:
-      '4-7-8, Box Breathing, and Physiological Sigh. Techniques backed by research to calm your nervous system in the moment.',
+      '4-7-8, Box Breathing, and Physiological Sigh. Simple ways to help your body settle in the moment.',
     accent: 'cyan',
   },
   {
@@ -35,16 +35,16 @@ const FEATURES = [
   },
   {
     icon: MessageCircle,
-    title: 'AI companion',
+    title: 'AI chat (paid plan)',
     description:
-      'A warm, patient space to talk through difficult moments. Not a chatbot with scripts. A companion that listens.',
+      'A space to talk through a hard moment. It is AI, not a person, and it is part of the paid plan.',
     accent: 'cyan',
   },
   {
     icon: ShieldCheck,
     title: 'Built for safety',
     description:
-      'No streaks, no leaderboards, no guilt. Your data stays private. Your pace is yours. The app is free.',
+      'No streaks, no leaderboards, no guilt. Your data stays private. Your pace is yours. Breathing, basic journaling and crisis support are always free.',
     accent: 'violet',
   },
 ];
