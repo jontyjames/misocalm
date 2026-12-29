@@ -17,6 +17,7 @@ import { track, EVENTS } from '@/lib/analytics';
 
 const TOTAL_ONBOARDING_STEPS = 6;
 const CURRENT_STEP = 1;
+const FIRST_BREATH = { tool_id: 'first-breath', tool_name: 'First breath' };
 
 export default function FirstPracticePage() {
   const router = useRouter();
@@ -41,6 +42,7 @@ export default function FirstPracticePage() {
 
   const handleStart = () => {
     setIsActive(true);
+    track(EVENTS.TOOL_STARTED, FIRST_BREATH);
     if (completed) {
       setCycleCount(0);
       setCompleted(false);
@@ -54,6 +56,7 @@ export default function FirstPracticePage() {
     if (newCount >= targetCycles) {
       setIsActive(false);
       setCompleted(true);
+      track(EVENTS.TOOL_COMPLETED, FIRST_BREATH);
     }
   };
 
