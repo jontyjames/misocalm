@@ -82,14 +82,14 @@ export default function FirstPracticePage() {
           <div className="flex items-center gap-4">
             <Link
               href={ROUTES.RESOURCES}
-              className="inline-flex items-center min-h-[44px] text-sm text-slate-300 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[44px] -my-3 text-sm text-slate-300 hover:text-white transition-colors"
             >
               Crisis support
             </Link>
             {!completed && (
               <button
                 onClick={handleContinue}
-                className="min-h-[44px] text-sm text-slate-300 hover:text-white transition-colors"
+                className="min-h-[44px] -my-3 text-sm text-slate-300 hover:text-white transition-colors"
               >
                 Not now
               </button>
@@ -178,19 +178,21 @@ export default function FirstPracticePage() {
               >
                 Controlled breathing helps you find calm when sounds feel too much
               </p>
-              <p className="text-sm text-indigo-300 font-light mb-4">
+              <p className="text-sm text-indigo-300 font-light mb-4 [@media(max-height:780px)]:hidden">
                 So let's try a practice now
               </p>
               <p
-                className="text-lg text-slate-200"
+                className="text-lg text-slate-200 [@media(max-height:600px)]:hidden"
                 style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
               >
                 Introducing the 4-7-8 breathing practice
               </p>
             </div>
 
-            {/* Breathing Circle — centred in available space */}
-            <div className="flex-1 flex items-center justify-center w-full pb-64">
+            {/* Breathing Circle — centred in available space.
+                Phone browsers are about 150px shorter than the phone, so pull it up there
+                to keep the round counter and the button clear of the ring. */}
+            <div className="flex-1 flex items-center justify-center w-full pb-64 [@media(max-height:780px)]:flex-none [@media(max-height:780px)]:pb-0 [@media(max-height:780px)]:-mt-10 [@media(max-height:600px)]:-mt-20! [@media(max-height:600px)]:scale-[0.7]">
               <BreathingAura phase={breathPhase} isActive={isActive} breathScale={breathScale} shape="circle">
                 <BreathingCircle
                   isActive={isActive}
@@ -202,15 +204,15 @@ export default function FirstPracticePage() {
             </div>
 
             {/* Bottom section — fixed to bottom of screen */}
-            <div className="fixed bottom-0 left-0 right-0 z-10 flex flex-col items-center px-6 pb-6 pt-16 text-center"
+            <div className="fixed bottom-0 left-0 right-0 z-10 flex flex-col items-center px-6 pb-6 pt-16 text-center [@media(max-height:780px)]:pb-4"
               style={{ background: 'linear-gradient(to bottom, transparent, rgba(2,6,23,0.6) 35%, rgb(2,6,23) 65%)' }}
             >
             <div className="max-w-md w-full">
               {/* Round progress dots — always takes space to prevent layout shift */}
-              <div className="mb-6" style={{ minHeight: '2.5rem' }}>
+              <div className="mb-6 [@media(max-height:780px)]:mb-3" style={{ minHeight: '2.5rem' }}>
                 {isActive && (
                   <>
-                    <p className="text-sm font-light text-slate-300 mb-3">
+                    <p className="text-sm font-light text-slate-300 mb-3 [@media(max-height:780px)]:mb-2">
                       Round <span className="text-cyan-400">{cycleCount + 1}</span> of {targetCycles}
                     </p>
                     <div className="flex justify-center gap-3">
@@ -234,7 +236,7 @@ export default function FirstPracticePage() {
               </div>
 
               {/* Begin / Stop button */}
-              <div className="mb-6">
+              <div className="mb-6 [@media(max-height:780px)]:mb-3">
                 {isActive ? (
                   <Button onClick={() => { setIsActive(false); setCycleCount(0); }} variant="secondary" className="w-full" size="lg">
                     Stop
