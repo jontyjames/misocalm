@@ -1,4 +1,5 @@
 import { BackButton } from '@/components/ui';
+import { SUPPORT_EMAIL } from '@/lib/constants';
 
 export default function TermsPage() {
   return (
@@ -94,8 +95,8 @@ export default function TermsPage() {
           <h2 className="text-lg text-white font-light mb-3">Contact</h2>
           <p className="text-sm text-slate-200 font-light leading-relaxed">
             If you have questions about these terms, reach out to us at{' '}
-            <a href="mailto:support@misocalm.app" className="text-indigo-400 hover:text-indigo-300 transition-colors">
-              support@misocalm.app
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-indigo-400 hover:text-indigo-300 transition-colors">
+              {SUPPORT_EMAIL}
             </a>
           </p>
         </section>

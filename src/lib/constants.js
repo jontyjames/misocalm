@@ -114,6 +114,9 @@ export const EXTERNAL_URLS = {
   SKOOL_COMMUNITY: 'https://www.skool.com/thriving-with-misophonia-2311',
 };
 
+// The address people write to. It has to be one that receives mail.
+export const SUPPORT_EMAIL = 'jonty@thrivingwithmisophonia.com';
+
 // Routes
 export const ROUTES = {
   HOME: '/',
