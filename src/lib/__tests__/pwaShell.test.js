@@ -39,7 +39,7 @@ describe('PWA shell', () => {
   it('caches static audio assets for offline practice support', () => {
     const serviceWorker = readServiceWorker();
 
-    expect(serviceWorker).toContain("const CACHE_NAME = 'misocalm-v3'");
+    expect(serviceWorker).toContain("const CACHE_NAME = 'misocalm-v4'");
     expect(serviceWorker).toContain("url.pathname.startsWith('/audio/')");
     expect(serviceWorker).toContain("event.request.headers.has('range')");
     expect(serviceWorker).toContain('response.status === 200');

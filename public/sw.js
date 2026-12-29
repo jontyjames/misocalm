@@ -1,10 +1,10 @@
-const CACHE_NAME = 'misocalm-v3';
-const OFFLINE_URL = '/offline';
+const CACHE_NAME = 'misocalm-v4';
+const OFFLINE_URL = '/offline.html';
 
 // Assets to cache on install
 const PRECACHE_ASSETS = [
   '/',
-  '/offline',
+  '/offline.html',
   '/manifest.json',
   '/icons/icon.svg',
 ];

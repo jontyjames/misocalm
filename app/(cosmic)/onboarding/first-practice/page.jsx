@@ -6,6 +6,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useReducedMotion } from '@/hooks';
@@ -78,14 +79,22 @@ export default function FirstPracticePage() {
         {/* Top bar: progress dots + skip */}
         <div className="flex items-center justify-between mb-6">
           <ProgressDots current={CURRENT_STEP} total={TOTAL_ONBOARDING_STEPS} />
-          {!completed && (
-            <button
-              onClick={handleContinue}
-              className="text-sm text-slate-300 hover:text-white transition-colors"
+          <div className="flex items-center gap-4">
+            <Link
+              href={ROUTES.RESOURCES}
+              className="inline-flex items-center min-h-[44px] text-sm text-slate-300 hover:text-white transition-colors"
             >
-              Not now
-            </button>
-          )}
+              Crisis support
+            </Link>
+            {!completed && (
+              <button
+                onClick={handleContinue}
+                className="min-h-[44px] text-sm text-slate-300 hover:text-white transition-colors"
+              >
+                Not now
+              </button>
+            )}
+          </div>
         </div>
 
         {completed ? (
@@ -275,8 +284,8 @@ export default function FirstPracticePage() {
                           <span className="text-sm text-slate-200 font-light">Breathe out through your mouth</span>
                         </div>
                       </div>
-                      <p className="text-xs text-slate-400 font-light mt-4 pt-3 border-t border-slate-700/50">
-                        A foundation practice for calm, used by therapists worldwide.
+                      <p className="text-sm text-slate-300 font-light mt-4 pt-3 border-t border-slate-700/50">
+                        If holding your breath doesn't feel good, skip the hold. A slow breath out is enough.
                       </p>
                     </div>
                   </div>

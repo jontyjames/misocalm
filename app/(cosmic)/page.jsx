@@ -6,6 +6,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useReducedMotion } from '@/hooks';
@@ -106,6 +107,14 @@ export default function WelcomePage() {
 
   return (
     <div className="min-h-screen relative flex flex-col items-center justify-center px-6">
+      {/* There from the first moment, same place as on the breathing screen */}
+      <Link
+        href={ROUTES.RESOURCES}
+        className="absolute z-20 top-4 right-4 inline-flex items-center min-h-[44px] px-2 text-sm text-slate-300 font-light hover:text-white transition-colors"
+      >
+        Crisis support
+      </Link>
+
       {/* Logo — fixed position, always visible */}
       <div className="absolute left-1/2 -translate-x-1/2" style={{ top: '28%' }}>
         <Logo size="xl" />
@@ -281,7 +290,7 @@ export default function WelcomePage() {
       )}
 
       {/* Subtle footer */}
-      <div className={`absolute bottom-8 text-center transition-opacity duration-[610ms] ${introDone && !transitioning && !showSignIn && !signInSent ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`absolute bottom-8 text-center [@media(max-height:700px)]:hidden transition-opacity duration-[610ms] ${introDone && !transitioning && !showSignIn && !signInSent ? 'opacity-100' : 'opacity-0'}`}>
         <p className="text-xs text-slate-300 font-light">
           A Thriving With Misophonia App
         </p>

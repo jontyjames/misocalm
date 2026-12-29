@@ -1,17 +1,18 @@
 /**
  * Resources / Crisis Support Page
- * Safety-critical: always-visible crisis lines, misophonia support, therapy links
+ * Safety-critical: always-visible crisis lines, misophonia support, therapy links.
+ * Open to everyone, signed in or not. Do not add an auth guard here.
  */
 
 'use client';
 
 import { useRouter } from 'next/navigation';
 import { ExternalLink, Phone, MessageSquare, Heart, BookOpen, Wind } from 'lucide-react';
-import { useAuthGuard } from '@/hooks';
+import { useAuthState } from '@/context/AuthContext';
 import { AppLayout } from '@/components/composed';
 import { PageHeader } from '@/components/ui';
-import { RouteSkeleton } from '@/components/composed/skeletons';
 import { EXTERNAL_URLS, ROUTES } from '@/lib/constants';
+import { CRISIS_LINES, CRISIS_TEXT_LINE, HELPLINE_FINDER_URL } from '@/lib/crisisLines';
 import { SACRED_GLASS_STATIC_CLASSES, SACRED_GLASS_CLASSES } from '@/lib/sacredGlass';
 
 function ExtLink({ href, children, className = '' }) {
@@ -55,20 +56,12 @@ function Section({ title, icon: Icon, iconColor = 'text-indigo-400', children })
 
 export default function ResourcesPage() {
   const router = useRouter();
-  const { isAuthenticated, loading } = useAuthGuard();
-
-  if (loading || !isAuthenticated) {
-    return (
-      <AppLayout>
-        <RouteSkeleton titleWidth={110} introLines={2} cardCount={3} />
-      </AppLayout>
-    );
-  }
+  const { isAuthenticated } = useAuthState();
 
   return (
-    <AppLayout>
+    <AppLayout showNav={isAuthenticated}>
       <div className="px-6 py-8 pb-32" style={{ animation: 'fadeIn 1.597s ease-out' }}>
-        <PageHeader title="Resources" backHref={ROUTES.DASHBOARD} className="mb-6" />
+        <PageHeader title="Support" backHref={isAuthenticated ? ROUTES.DASHBOARD : ROUTES.HOME} className="mb-6" />
 
         {/* Warm intro */}
         <p className="text-slate-200 font-light leading-relaxed mb-8">
@@ -80,26 +73,27 @@ export default function ResourcesPage() {
           {/* Emergency Resources */}
           <Section title="Emergency Support" icon={Phone} iconColor="text-rose-400">
             <ul className="space-y-4">
+              {CRISIS_LINES.map((line) => (
+                <li key={line.id}>
+                  <a
+                    href={line.href}
+                    className="flex items-center gap-3 min-h-[44px] text-white font-light hover:text-indigo-200 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                    <span>
+                      {line.label}
+                      <span className="block text-sm text-slate-300">{line.detail}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="text-sm text-slate-300 font-light">{CRISIS_TEXT_LINE}</li>
               <li>
-                <p className="text-white font-light">988 Suicide & Crisis Lifeline</p>
-                <p className="text-sm text-slate-300 font-light mt-0.5">
-                  Call or text <span className="text-indigo-300 font-normal">988</span> (US)
-                  - available 24/7
-                </p>
-              </li>
-              <li>
-                <p className="text-white font-light">Crisis Text Line</p>
-                <p className="text-sm text-slate-300 font-light mt-0.5">
-                  Text <span className="text-indigo-300 font-normal">HOME</span> to{' '}
-                  <span className="text-indigo-300 font-normal">741741</span>
-                </p>
-              </li>
-              <li>
-                <ExtLink href="https://www.iasp.info/resources/Crisis_Centres/">
-                  <span className="font-light">International Association for Suicide Prevention</span>
+                <ExtLink href={HELPLINE_FINDER_URL}>
+                  <span className="font-light">Find A Helpline</span>
                 </ExtLink>
                 <p className="text-sm text-slate-300 font-light mt-0.5">
-                  Find a crisis centre in your country
+                  Free helplines in more than 175 countries
                 </p>
               </li>
             </ul>
@@ -121,7 +115,7 @@ export default function ResourcesPage() {
                   <span className="font-light">r/misophonia</span>
                 </ExtLink>
                 <p className="text-sm text-slate-300 font-light mt-0.5">
-                  A community of 87,000+ people who understand what you experience
+                  A large community of people who live with it too
                 </p>
               </li>
               <li>
@@ -164,28 +158,44 @@ export default function ResourcesPage() {
           {/* Self-Help Resources */}
           <Section title="Self-Help Within MisoCalm" icon={Wind} iconColor="text-indigo-400">
             <ul className="space-y-4">
-              <li>
-                <button
-                  onClick={() => router.push(ROUTES.TOOLS)}
-                  className="text-indigo-300 hover:text-indigo-200 transition-colors font-light"
-                >
-                  Breathing & Calming Tools
-                </button>
-                <p className="text-sm text-slate-300 font-light mt-0.5">
-                  Guided breathing practices to calm your nervous system
-                </p>
-              </li>
-              <li>
-                <button
-                  onClick={() => router.push(ROUTES.JOURNAL)}
-                  className="text-indigo-300 hover:text-indigo-200 transition-colors font-light"
-                >
-                  Journal
-                </button>
-                <p className="text-sm text-slate-300 font-light mt-0.5">
-                  Process what you are feeling at your own pace
-                </p>
-              </li>
+              {isAuthenticated ? (
+                <>
+                  <li>
+                    <button
+                      onClick={() => router.push(ROUTES.TOOLS)}
+                      className="text-indigo-300 hover:text-indigo-200 transition-colors font-light"
+                    >
+                      Breathing & Calming Tools
+                    </button>
+                    <p className="text-sm text-slate-300 font-light mt-0.5">
+                      Guided breathing practices to calm your nervous system
+                    </p>
+                  </li>
+                  <li>
+                    <button
+                      onClick={() => router.push(ROUTES.JOURNAL)}
+                      className="text-indigo-300 hover:text-indigo-200 transition-colors font-light"
+                    >
+                      Journal
+                    </button>
+                    <p className="text-sm text-slate-300 font-light mt-0.5">
+                      Process what you are feeling at your own pace
+                    </p>
+                  </li>
+                </>
+              ) : (
+                <li>
+                  <button
+                    onClick={() => router.push(ROUTES.ONBOARDING_FIRST_PRACTICE)}
+                    className="min-h-[44px] text-indigo-300 hover:text-indigo-200 transition-colors font-light"
+                  >
+                    Breathe now
+                  </button>
+                  <p className="text-sm text-slate-300 font-light mt-0.5">
+                    A guided breath, no account needed
+                  </p>
+                </li>
+              )}
               <li>
                 <ExtLink href={EXTERNAL_URLS.SKOOL_COMMUNITY}>
                   <span className="font-light">Thriving With Misophonia Community</span>
@@ -198,19 +208,21 @@ export default function ResourcesPage() {
           </Section>
 
           {/* Read more (internal nav) */}
-          <button
-            onClick={() => router.push(ROUTES.TOOLS)}
-            className={`w-full p-4 rounded-xl ${SACRED_GLASS_CLASSES} text-left flex items-center gap-4`}
-            style={{
-              background: 'linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
-            }}
-          >
-            <BookOpen className="w-5 h-5 text-indigo-400 shrink-0" />
-            <div>
-              <p className="text-white font-light">Explore all tools</p>
-              <p className="text-sm text-slate-300 font-light">Breathing, grounding, guided practices, and more</p>
-            </div>
-          </button>
+          {isAuthenticated && (
+            <button
+              onClick={() => router.push(ROUTES.TOOLS)}
+              className={`w-full p-4 rounded-xl ${SACRED_GLASS_CLASSES} text-left flex items-center gap-4`}
+              style={{
+                background: 'linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
+              }}
+            >
+              <BookOpen className="w-5 h-5 text-indigo-400 shrink-0" />
+              <div>
+                <p className="text-white font-light">Explore all tools</p>
+                <p className="text-sm text-slate-300 font-light">Breathing, grounding, guided practices, and more</p>
+              </div>
+            </button>
+          )}
         </div>
 
         {/* Disclaimer */}
