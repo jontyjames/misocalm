@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildMisoSystemMessage, getMisoModeInstruction } from './route';
+import { buildMisoSystemMessage, getMisoModeInstruction, readReply, startWithPerson } from './route';
 
 vi.mock('@anthropic-ai/sdk', () => ({
   default: vi.fn(function AnthropicMock() {
@@ -79,5 +79,35 @@ describe('MisoAI mode prompt contract', () => {
 
     expect(systemMessage).not.toContain("User's profile:");
     expect(systemMessage).toContain('Mode: Triggered now');
+  });
+});
+
+describe('MisoAI replies', () => {
+  it('finds the text when another kind of block comes first', () => {
+    expect(readReply({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: 'I hear you.' }] })).toBe('I hear you.');
+  });
+
+  it('points to crisis support when the model declines', () => {
+    const reply = readReply({ stop_reason: 'refusal', content: [] });
+    expect(reply).toContain('emergency number');
+    expect(reply).toContain('findahelpline.com');
+  });
+
+  it('never returns an empty reply', () => {
+    expect(readReply({ stop_reason: 'end_turn', content: [] })).toContain('try again');
+    expect(readReply(undefined)).toContain('try again');
+  });
+});
+
+describe('MisoAI history', () => {
+  const hi = { role: 'assistant', content: 'Hi' };
+  const me = { role: 'user', content: 'Hello' };
+
+  it('drops the greeting so the conversation starts with the person', () => {
+    expect(startWithPerson([hi, me, hi])).toEqual([me, hi]);
+  });
+
+  it('is empty when only the greeting has been said', () => {
+    expect(startWithPerson([hi])).toEqual([]);
   });
 });

@@ -22,6 +22,8 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 );
 
+const CHAT_MODEL = 'claude-haiku-5-5';
+
 // Rate limit configuration: 20 requests per minute per user
 const chatRateLimit = rateLimit({ limit: 20, interval: 60000 });
 
@@ -60,6 +62,28 @@ export function buildMisoSystemMessage({ userContext = '', misoMode } = {}) {
   return userContext
     ? `${SYSTEM_PROMPT}\n\n${modeInstruction}\n\nUser's profile:\n${userContext}`
     : `${SYSTEM_PROMPT}\n\n${modeInstruction}`;
+}
+
+// The API only accepts a conversation that starts with the person. The app opens
+// with its own greeting, so drop anything the assistant said first.
+export function startWithPerson(history) {
+  const first = history.findIndex((msg) => msg.role === 'user');
+  return first === -1 ? [] : history.slice(first);
+}
+
+const NO_REPLY = "I couldn't find the words just then. Please try again.";
+const DECLINED_REPLY =
+  "I'm not able to help with that one, and I don't want to leave you on your own with it. If you're in danger or thinking of hurting yourself, please call your local emergency number now. You can find free crisis lines on the Support page, or at findahelpline.com.";
+
+// Read the reply by block type. The text is not always the first block.
+export function readReply(response) {
+  if (response?.stop_reason === 'refusal') return DECLINED_REPLY;
+  const text = (response?.content || [])
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text)
+    .join('')
+    .trim();
+  return text || NO_REPLY;
 }
 
 export async function POST(request) {
@@ -123,16 +147,17 @@ export async function POST(request) {
     const systemMessage = buildMisoSystemMessage({ userContext, misoMode });
 
     // Build multi-turn messages from validated history + current message
-    const messages = [...validHistory, { role: 'user', content: message }];
+    const messages = [...startWithPerson(validHistory), { role: 'user', content: message }];
 
     const response = await anthropic.messages.create({
-      model: 'claude-3-5-haiku-20241022',
-      max_tokens: 300,
+      model: CHAT_MODEL,
+      max_tokens: 400,
+      thinking: { type: 'disabled' }, // short, quick replies: keep the whole allowance for the reply
       system: systemMessage,
       messages,
     });
 
-    const assistantMessage = response.content[0]?.text || 'I apologize, but I was unable to generate a response. Please try again.';
+    const assistantMessage = readReply(response);
 
     return Response.json(
       { response: assistantMessage },
