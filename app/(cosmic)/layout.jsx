@@ -30,7 +30,7 @@ function CosmicErrorFallback({ error, reset }) {
 
 export default function CosmicLayout({ children }) {
   return (
-    <div className="min-h-screen w-full bg-void-black relative">
+    <div className="min-h-screen w-full bg-void-black relative overflow-x-clip">
       {/* Nebula glow effects — own overflow container so they don't cause scrollbar */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-nebula-indigo" />
