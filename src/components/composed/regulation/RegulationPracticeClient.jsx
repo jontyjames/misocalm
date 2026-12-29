@@ -8,8 +8,10 @@ import { RouteSkeleton } from '@/components/composed/skeletons';
 import { Button, Card } from '@/components/ui';
 import { useAuthGuard, useRegulationToolkitFavorites } from '@/hooks';
 import { getPracticeAudioPlan } from '@/lib/audioCatalog';
+import { track, EVENTS } from '@/lib/analytics';
 import { buildCheckInRoute, CHECK_IN_SOURCE } from '@/lib/checkInContext';
 import { PHI_SCALE, ROUTES } from '@/lib/constants';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 import { isPanelCompletedPractice } from '@/lib/regulationPracticeCompletion';
 import { getRegulationPractice } from '@/lib/regulationToolkitData';
 import { ROUTE_CONTEXT, getContextualBackLabel, getContextualBackRoute, withRouteContext } from '@/lib/routeContext';
@@ -53,9 +55,16 @@ export default function RegulationPracticeClient({ practiceId }) {
     );
   }
 
+  const handleComplete = () => {
+    if (complete) return;
+    recordPracticeCompleted();
+    track(EVENTS.TOOL_COMPLETED, { tool_id: practice.id, tool_name: practice.title });
+    setComplete(true);
+  };
+
   const handleNext = () => {
     if (activeIndex >= practice.steps.length - 1) {
-      setComplete(true);
+      handleComplete();
       return;
     }
     setActiveIndex((current) => current + 1);
@@ -110,7 +119,7 @@ export default function RegulationPracticeClient({ practiceId }) {
                 <PracticeSupportPanel
                   practice={practice}
                   onOpen={openSupportRoute}
-                  onComplete={() => setComplete(true)}
+                  onComplete={handleComplete}
                 />
               </div>
 

@@ -7,6 +7,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { PAID_PLAN_OPEN } from '@/lib/constants';
 
 export default function usePremium() {
   const { user, isAuthenticated } = useAuth();
@@ -14,7 +15,8 @@ export default function usePremium() {
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchSubscription = useCallback(async () => {
-    if (!user?.id) {
+    // Nothing to look up while the paid plan is closed
+    if (!PAID_PLAN_OPEN || !user?.id) {
       setIsLoading(false);
       return;
     }

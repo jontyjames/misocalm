@@ -14,6 +14,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useLocalStorage } from '@/hooks';
 import { STORAGE_KEYS, IMPERMANENCE_TEACHINGS } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 
 const LOUD_THRESHOLD = 0.06;
 const SILENCE_THRESHOLD = 0.025;
@@ -209,6 +210,7 @@ export default function useImpermanenceState() {
     setLastTeaching(teachingIndex);
     setGuide('play as long as you like');
     await delay(2584);
+    recordPracticeCompleted();
     track(EVENTS.EXPERIENCE_COMPLETED, { experience_id: 'impermanence', experience_name: 'Impermanence', duration_ms: Date.now() - (analyticsStartRef.current || Date.now()) });
     setFreePlay(true);
     waitingForSoundRef.current = true; // enable continuous sound detection

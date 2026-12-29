@@ -91,6 +91,13 @@ export default function DashboardPage() {
     return () => setShowNav(true);
   }, [welcomeState, setShowNav]);
 
+  // No profile yet means set-up was never finished, so carry on with it
+  const loadOwnProfile = useCallback(async () => {
+    const result = await refreshProfile();
+    if (result === null) router.push(ROUTES.ONBOARDING_ASSESSMENT);
+    else if (!result) setProfileFailed(true);
+  }, [refreshProfile, router]);
+
   useEffect(() => {
     if (loading) return;
 
@@ -103,9 +110,7 @@ export default function DashboardPage() {
     if (!profile) {
       if (!profileFetchAttempted.current) {
         profileFetchAttempted.current = true;
-        refreshProfile().then((result) => {
-          if (!result) setProfileFailed(true);
-        });
+        loadOwnProfile();
       }
       return;
     }
@@ -114,7 +119,7 @@ export default function DashboardPage() {
     if (!hasCompletedOnboarding) {
       router.push(ROUTES.ONBOARDING_ASSESSMENT);
     }
-  }, [isAuthenticated, hasCompletedOnboarding, loading, profile, router, refreshProfile]);
+  }, [isAuthenticated, hasCompletedOnboarding, loading, profile, router, loadOwnProfile]);
 
   const isLoading = loading || (!profile && !profileFailed);
   const practiceAccent = !isLoading && !profileFailed ? ACCENT_STYLES[todaysPractice.accent] : null;
@@ -151,9 +156,7 @@ export default function DashboardPage() {
             onClick={() => {
               setProfileFailed(false);
               profileFetchAttempted.current = false;
-              refreshProfile().then((result) => {
-                if (!result) setProfileFailed(true);
-              });
+              loadOwnProfile();
             }}
             className="px-6 py-3 rounded-full text-sm font-light bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/30 transition-all duration-[233ms]"
           >

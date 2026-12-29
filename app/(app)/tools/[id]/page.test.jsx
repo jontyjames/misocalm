@@ -15,16 +15,11 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => routeState.searchParams,
 }));
 
-vi.mock('@/context/AuthContext', () => ({
-  useAuth: () => ({ profile: { id: 'user-1' } }),
-}));
-
 vi.mock('@/hooks', async () => {
   const actual = await vi.importActual('@/hooks');
   return {
     ...actual,
     useAuthGuard: () => ({ isAuthenticated: true, loading: false }),
-    useTools: () => ({ markCompleted: vi.fn() }),
   };
 });
 

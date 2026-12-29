@@ -14,6 +14,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useLocalStorage } from '@/hooks';
 import { STORAGE_KEYS, FOCUS_TEACHINGS } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 
 // Flash capture window by visit tier (ms, all Fibonacci)
 const CAPTURE_WINDOWS = {
@@ -270,6 +271,7 @@ export default function useFocusState() {
     setLastTeaching(teachingIndex);
     setGuide('the centre is yours', true);
     await delay(2584);
+    recordPracticeCompleted();
     track(EVENTS.EXPERIENCE_COMPLETED, { experience_id: 'focus', experience_name: 'Focus', duration_ms: Date.now() - (analyticsStartRef.current || Date.now()) });
     setComplete(true);
     await delay(1597);

@@ -21,7 +21,7 @@ const CODE_LENGTH = 6;
 export default function VerifyPage() {
   const router = useRouter();
   const prefersReduced = useReducedMotion();
-  const { sendOtp, verifyOtp, isAuthenticated, error: authError, clearError } = useAuth();
+  const { sendOtp, verifyOtp, isAuthenticated, profileStatus, hasCompletedOnboarding, error: authError, clearError } = useAuth();
   const [email, setEmail] = useState('');
   const [code, setCode] = useState(Array(CODE_LENGTH).fill(''));
   const [verifying, setVerifying] = useState(false);
@@ -44,10 +44,10 @@ export default function VerifyPage() {
   }, [router]);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      router.push(ROUTES.ONBOARDING_ASSESSMENT);
-    }
-  }, [isAuthenticated, router]);
+    if (!isAuthenticated || profileStatus === 'pending') return;
+    // Someone who already set up their space goes straight back to it
+    router.push(hasCompletedOnboarding ? ROUTES.DASHBOARD : ROUTES.ONBOARDING_ASSESSMENT);
+  }, [isAuthenticated, profileStatus, hasCompletedOnboarding, router]);
 
   const handleInput = (index, value) => {
     // Only allow digits

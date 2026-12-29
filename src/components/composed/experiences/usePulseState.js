@@ -12,6 +12,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useLocalStorage } from '@/hooks';
 import { STORAGE_KEYS, PULSE_TEACHINGS } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 
 const TAP_BUFFER_SIZE = 13; // prime
 const LOCK_THRESHOLD = 0.7;
@@ -254,6 +255,7 @@ export default function usePulseState() {
     clearHaptic();
     setGuide('play as long as you like');
     await delay(2584);
+    recordPracticeCompleted();
     track(EVENTS.EXPERIENCE_COMPLETED, { experience_id: 'pulse', experience_name: 'Pulse', duration_ms: Date.now() - (analyticsStartRef.current || Date.now()) });
     setFreePlay(true);
   }, [visits, lastTeaching, setLastTeaching, delay, waitForTaps, setGuide, startHapticSync, clearHaptic]);

@@ -8,7 +8,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
 import { AppLayout } from '@/components/composed';
 import { RouteSkeleton } from '@/components/composed/skeletons';
 import DurationSelector, { DURATION_OPTIONS_BY_TYPE } from '@/components/composed/tools/DurationSelector';
@@ -17,8 +16,10 @@ import ComingSoon from '@/components/composed/tools/ComingSoon';
 import TimerSetup from '@/components/composed/tools/TimerSetup';
 import TimerPlayer from '@/components/composed/tools/TimerPlayer';
 import LaunchSequence from '@/components/composed/tools/LaunchSequence';
-import { useAuthGuard, useTools } from '@/hooks';
+import { useAuthGuard } from '@/hooks';
+import { track, EVENTS } from '@/lib/analytics';
 import { ROUTES } from '@/lib/constants';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 import { getContextualBackRoute, withRouteContext } from '@/lib/routeContext';
 import { TOOLS } from '@/lib/toolsData';
 
@@ -43,7 +44,6 @@ export default function ToolPage() {
   const params = useParams();
   const searchParams = useSearchParams();
   const { isAuthenticated, loading } = useAuthGuard();
-  const { profile } = useAuth();
   const [tool, setTool] = useState(null);
   const [selectedDuration, setSelectedDuration] = useState(null);
   const [timerConfig, setTimerConfig] = useState(null);
@@ -52,8 +52,11 @@ export default function ToolPage() {
   const context = searchParams.get('from');
   const openedWithDuration = searchParams.has('duration');
 
-  const { markCompleted } = useTools(profile?.id, { autoFetch: false });
-  const handleComplete = useCallback(() => { if (tool) markCompleted(tool.id); }, [tool, markCompleted]);
+  const handleComplete = useCallback(() => {
+    if (!tool) return;
+    recordPracticeCompleted();
+    track(EVENTS.TOOL_COMPLETED, { tool_id: tool.id, tool_name: tool.title });
+  }, [tool]);
 
   // Timer callbacks — must be above early returns to satisfy rules of hooks
   const handleTimerStart = useCallback((config) => {

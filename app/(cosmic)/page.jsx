@@ -23,7 +23,7 @@ const SUBTITLE_DELAY = INTRO_TEXT.length * 0.089 + 0.610;
 
 export default function WelcomePage() {
   const router = useRouter();
-  const { isAuthenticated, hasCompletedOnboarding, loading, sendOtp, verifyOtp } = useAuth();
+  const { isAuthenticated, hasCompletedOnboarding, profileStatus, loading, sendOtp, verifyOtp } = useAuth();
   const prefersReduced = useReducedMotion();
   const [introStarted, setIntroStarted] = useState(false);
   const [introDone, setIntroDone] = useState(false);
@@ -67,16 +67,17 @@ export default function WelcomePage() {
     // On success, onAuthStateChange fires and redirect happens
   };
 
-  // Redirect authenticated users
+  // Redirect authenticated users once their profile has been looked up. If the
+  // lookup failed, the dashboard offers to try again.
   useEffect(() => {
-    if (!loading && isAuthenticated) {
-      if (hasCompletedOnboarding) {
+    if (!loading && isAuthenticated && profileStatus !== 'pending') {
+      if (hasCompletedOnboarding || profileStatus === 'failed') {
         router.push(ROUTES.DASHBOARD);
       } else {
         router.push(ROUTES.ONBOARDING_ASSESSMENT);
       }
     }
-  }, [isAuthenticated, hasCompletedOnboarding, loading, router]);
+  }, [isAuthenticated, hasCompletedOnboarding, profileStatus, loading, router]);
 
   // Start intro letter animation after a brief pause
   useEffect(() => {

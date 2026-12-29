@@ -18,6 +18,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useLocalStorage } from '@/hooks';
 import { STORAGE_KEYS, ALIVE_TEACHINGS, FIBONACCI_TIMING } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 import { lerpColor } from './ColourRibbon';
 import useSlideDetection from './useSlideDetection';
 
@@ -200,6 +201,7 @@ export default function useAliveState() {
     setLastTeaching(teachingIndex);
     setGuide('you are alive', true);
     await delay(FIBONACCI_TIMING.sacred);
+    recordPracticeCompleted();
     track(EVENTS.EXPERIENCE_COMPLETED, {
       experience_id: 'alive', experience_name: 'Alive',
       duration_ms: Date.now() - (analyticsStartRef.current || Date.now()),

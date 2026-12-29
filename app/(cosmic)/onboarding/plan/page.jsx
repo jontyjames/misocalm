@@ -24,7 +24,7 @@ export default function PlanPage() {
   const router = useRouter();
   const prefersReduced = useReducedMotion();
   const { isAuthenticated, loading: authLoading } = useAuthGuard();
-  const { user, upsertProfile, refreshProfile } = useAuth();
+  const { user, profile, upsertProfile, refreshProfile } = useAuth();
   const [onboardingData, setOnboardingData] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -55,10 +55,13 @@ export default function PlanPage() {
     setSaving(true);
     setSaveError(false);
 
+    // Never replace a name we already have
+    const displayName = onboardingData.name || profile?.name || 'Friend';
+
     try {
       // Save profile — always include onboarding_completed
       const profileData = {
-        name: onboardingData.name || 'Friend',
+        name: displayName,
         onboarding_completed: true,
       };
       if (onboardingData.impact) {
@@ -71,7 +74,7 @@ export default function PlanPage() {
       if (profileResult?.error) {
         console.warn('Profile save failed, trying minimal:', profileResult.error);
         profileResult = await upsertProfile({
-          name: onboardingData.name || 'Friend',
+          name: displayName,
           onboarding_completed: true,
         });
       }
@@ -88,7 +91,7 @@ export default function PlanPage() {
       if (!freshProfile?.onboarding_completed) {
         console.warn('Onboarding save did not persist, retrying...');
         await upsertProfile({
-          name: onboardingData.name || 'Friend',
+          name: displayName,
           onboarding_completed: true,
         });
         await refreshProfile();

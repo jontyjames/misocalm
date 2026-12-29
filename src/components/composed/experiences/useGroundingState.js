@@ -13,6 +13,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useLocalStorage } from '@/hooks';
 import { STORAGE_KEYS, GROUNDING_TEACHINGS } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
+import { recordPracticeCompleted } from '@/lib/practiceCount';
 
 const SENSES = [
   { id: 'see',   label: 'sight', count: 5, color: 'rgb(129,140,248)' },  // indigo-400
@@ -282,6 +283,7 @@ export default function useGroundingState() {
     setLastTeaching(teachingIndex);
     setGuide('you are here', true, TIERS.SLOW);
     await delay(2584);
+    recordPracticeCompleted();
     track(EVENTS.EXPERIENCE_COMPLETED, { experience_id: 'grounding', experience_name: 'Grounding', duration_ms: Date.now() - (analyticsStartRef.current || Date.now()) });
     setComplete(true);
   }, [visits, lastTeaching, setLastTeaching, delay, waitForTaps, setGuide, setIntroActive]);

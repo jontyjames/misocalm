@@ -8,8 +8,5 @@ export const queryKeys = {
   triggerStats: (userId, days) => ['triggerStats', userId, days],
   triggerLogs:  (userId, filters) => ['triggerLogs', userId, filters],
   userTriggers: (userId) => ['userTriggers', userId],
-  tools:        (userId) => ['tools', userId],
-  tool:         (toolId, userId) => ['tool', toolId, userId],
-  toolStats:    (userId) => ['toolStats', userId],
   streak:       (userId) => ['streak', userId],
 };

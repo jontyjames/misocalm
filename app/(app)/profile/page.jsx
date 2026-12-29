@@ -7,15 +7,16 @@
 
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LogOut, ChevronRight, BookOpen, Download, AlertCircle, Users, ExternalLink, Wind } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useAuthGuard, useUserTriggers, useTriggerStats, useToolStats } from '@/hooks';
+import { useAuthGuard, useUserTriggers, useTriggerStats } from '@/hooks';
 import { supabase } from '@/services/supabase';
 import { Button } from '@/components/ui';
 import { AppLayout } from '@/components/composed';
 import { ProfileSkeleton } from '@/components/composed/skeletons';
 import { ROUTES, EXTERNAL_URLS } from '@/lib/constants';
+import { getPracticesCompleted } from '@/lib/practiceCount';
 
 const IMPACT_LABELS = {
   mild: 'A little',
@@ -34,10 +35,12 @@ export default function ProfilePage() {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState(null);
   const { isAuthenticated, loading } = useAuthGuard();
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, profileStatus, signOut } = useAuth();
   const { triggers } = useUserTriggers(user?.id);
   const { stats } = useTriggerStats(user?.id, 90);
-  const { stats: toolStats } = useToolStats(user?.id);
+  const [practicesCompleted, setPracticesCompleted] = useState(0);
+
+  useEffect(() => { setPracticesCompleted(getPracticesCompleted()); }, []);
 
   const handleSignOut = async () => {
     await signOut();
@@ -79,7 +82,7 @@ export default function ProfilePage() {
     }
   };
 
-  if (loading || !isAuthenticated || !profile) {
+  if (loading || !isAuthenticated || (!profile && profileStatus === 'pending')) {
     return (
       <AppLayout>
         <ProfileSkeleton />
@@ -87,10 +90,10 @@ export default function ProfilePage() {
     );
   }
 
-  const initial = profile.name?.charAt(0)?.toUpperCase() || '?';
+  const displayName = profile?.name || 'Friend';
+  const initial = displayName.charAt(0).toUpperCase();
   const totalLogs = stats?.totalLogs || 0;
-  const practicesCompleted = toolStats?.totalCompletions || 0;
-  const impactLabel = IMPACT_LABELS[profile.impact_level] || null;
+  const impactLabel = IMPACT_LABELS[profile?.impact_level] || null;
 
   return (
     <AppLayout>
@@ -104,7 +107,7 @@ export default function ProfilePage() {
             className="text-2xl text-white mb-1"
             style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
           >
-            {profile.name}
+            {displayName}
           </h1>
           <p className="text-sm text-slate-300 font-light">{user?.email}</p>
         </div>

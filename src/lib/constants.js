@@ -329,6 +329,7 @@ export const STORAGE_KEYS = {
   ALIVE_VISITS: 'misocalm_alive_visits',
   ALIVE_LAST_TEACHING: 'misocalm_alive_last_teaching',
   EDUCATION_VISITS: 'misocalm_education_visits',
+  PRACTICES_COMPLETED: 'misocalm_practices_completed',
 };
 
 // Impermanence experience teachings (5, prime)
