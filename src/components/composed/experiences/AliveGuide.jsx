@@ -210,12 +210,11 @@ export default function AliveGuide() {
             top: 'calc(env(safe-area-inset-top, 0px) + clamp(16px, 3vh, 26px))',
             left: 16,
             zIndex: 8,
-            padding: '16px 16px',
             ...(prefersReduced
               ? { opacity: 1 }
               : { opacity: 0, animation: 'fadeIn 0.610s ease-out 0.377s forwards' }),
           }}
-          className="flex items-center gap-1 text-slate-500/50 text-xs font-light tracking-wider hover:text-slate-400/70 transition-colors"
+          className="flex items-center gap-1 py-4 px-4 text-slate-300/80 text-xs font-light tracking-wider hover:text-white transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           leave
@@ -256,7 +255,7 @@ export default function AliveGuide() {
       {/* Breath count */}
       {state.started && state.breathCount > 0 && !state.complete && (
         <div style={{ position: 'fixed', bottom: 'clamp(68px, 12vh, 110px)', left: 0, right: 0, zIndex: 3, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
-          <p className="text-slate-300/30 text-xs font-light tracking-widest" style={{ transition: 'opacity 0.377s ease' }}>
+          <p className="text-slate-300/80 text-xs font-light tracking-widest" style={{ transition: 'opacity 0.377s ease' }}>
             {state.breathCount} of {state.totalBreaths}
           </p>
         </div>
@@ -269,7 +268,7 @@ export default function AliveGuide() {
       {/* Free play â€” done button */}
       {playing && (
         <div style={{ position: 'fixed', bottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)', left: 0, right: 0, zIndex: 8, display: 'flex', justifyContent: 'center' }}>
-          <button onClick={() => setPlaying(false)} className="text-slate-300/60 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors" style={{ padding: '16px 26px' }}>done</button>
+          <button onClick={() => setPlaying(false)} className="py-4 px-[10px] text-slate-300/80 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors" style={{ padding: '16px 26px' }}>done</button>
         </div>
       )}
 

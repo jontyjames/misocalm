@@ -64,7 +64,7 @@ export default function AlivePrompt({ isFirstVisit, visits, onEnter, visible }) 
             <span className="block">Welcome back.</span>
             <span className="block mt-2">Your breath remembers the way.</span>
             {show.visits > 0 && (
-              <span className="block mt-4 text-slate-300/50 text-xs">
+              <span className="block mt-4 text-slate-300/80 text-xs">
                 visit {show.visits + 1}
               </span>
             )}
@@ -74,7 +74,7 @@ export default function AlivePrompt({ isFirstVisit, visits, onEnter, visible }) 
 
       <p
         style={{
-          fontSize: 'clamp(0.7rem, 1.5vw, 0.78rem)',
+          fontSize: 'clamp(0.75rem, 1.5vw, 0.78rem)',
           letterSpacing: '0.04em',
           marginBottom: 26,
           opacity: 0,
@@ -83,7 +83,7 @@ export default function AlivePrompt({ isFirstVisit, visits, onEnter, visible }) 
           maxWidth: 280,
           padding: '0 26px',
         }}
-        className="font-extralight text-slate-400/60"
+        className="font-extralight text-slate-400"
       >
         touch anywhere, slide up to breathe in, down to breathe out
       </p>

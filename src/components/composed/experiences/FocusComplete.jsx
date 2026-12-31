@@ -35,7 +35,7 @@ export default function FocusComplete({ onJournal, onReturn }) {
       </button>
       <button
         onClick={onReturn}
-        className="text-slate-300/60 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors"
+        className="text-slate-300/80 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors"
         style={{ transition: 'color 0.377s ease', padding: '16px 26px' }}
       >
         return to sanctuary

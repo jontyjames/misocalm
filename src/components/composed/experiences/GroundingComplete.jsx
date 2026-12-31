@@ -27,19 +27,19 @@ export default function GroundingComplete({ onJournal, onReturn, onPlay }) {
     >
       {/* Screenshot reminder */}
       <p
-        className="text-slate-300/70 text-xs font-light tracking-widest text-center"
-        style={{ marginBottom: 26, lineHeight: 1.8, fontFamily: "'Josefin Sans', sans-serif" }}
+        className="text-slate-300/80 text-xs font-light tracking-widest text-center"
+        style={{ marginBottom: 10, lineHeight: 1.8, fontFamily: "'Josefin Sans', sans-serif" }}
       >
         this will never be made again
         <br />
-        <span className="text-slate-300/50">screenshot to keep your creation</span>
+        <span className="text-slate-300/80">screenshot to keep your creation</span>
       </p>
 
       {/* Play mode */}
       <button
         onClick={onPlay}
         className="text-slate-200/90 text-sm font-light tracking-widest hover:text-slate-100 transition-colors"
-        style={{ transition: 'color 0.377s ease', marginBottom: 16 }}
+        style={{ transition: 'color 0.377s ease', padding: '16px 26px' }}
       >
         keep creating
       </button>
@@ -48,14 +48,14 @@ export default function GroundingComplete({ onJournal, onReturn, onPlay }) {
       <button
         onClick={onJournal}
         className="text-slate-300/80 text-xs font-light tracking-widest hover:text-slate-200 transition-colors"
-        style={{ transition: 'color 0.377s ease', marginBottom: 10 }}
+        style={{ transition: 'color 0.377s ease', padding: '16px 26px' }}
       >
         reflect in your journal
       </button>
       <button
         onClick={onReturn}
-        className="text-slate-300/60 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors"
-        style={{ transition: 'color 0.377s ease' }}
+        className="text-slate-300/80 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors"
+        style={{ transition: 'color 0.377s ease', padding: '16px 26px' }}
       >
         return to sanctuary
       </button>

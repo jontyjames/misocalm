@@ -65,7 +65,7 @@ export default function ImpermanencePrompt({ isFirstVisit, visits, onEnter, deni
             <span className="block mt-2">Same space. Something has shifted.</span>
             <span className="block">Notice what's different this time.</span>
             {show.visits > 0 && (
-              <span className="block mt-4 text-slate-300/50 text-xs">
+              <span className="block mt-4 text-slate-300/80 text-xs">
                 visit {show.visits + 1}
               </span>
             )}
@@ -75,7 +75,7 @@ export default function ImpermanencePrompt({ isFirstVisit, visits, onEnter, deni
 
       <p
         style={{
-          fontSize: 'clamp(0.7rem, 1.5vw, 0.78rem)',
+          fontSize: 'clamp(0.75rem, 1.5vw, 0.78rem)',
           letterSpacing: '0.04em',
           marginBottom: 26,
           opacity: 0,
@@ -111,7 +111,7 @@ export default function ImpermanencePrompt({ isFirstVisit, visits, onEnter, deni
       </button>
 
       {denied && (
-        <p className="text-rose-400/60 text-xs font-light mt-4">
+        <p className="text-rose-300 text-xs font-light mt-4">
           Microphone access is needed for this experience.
         </p>
       )}

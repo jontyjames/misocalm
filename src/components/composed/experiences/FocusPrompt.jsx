@@ -70,7 +70,7 @@ export default function FocusPrompt({ isFirstVisit, visits, onEnter, visible }) 
 
       {!show.isFirstVisit && show.visits > 1 && (
         <p
-          className="text-slate-300/50 text-xs font-light"
+          className="text-slate-300/80 text-xs font-light"
           style={{
             marginBottom: 26,
             opacity: 0,

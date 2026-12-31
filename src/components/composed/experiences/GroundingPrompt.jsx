@@ -65,7 +65,7 @@ export default function GroundingPrompt({ isFirstVisit, visits, onEnter, visible
             <span className="block">Welcome back.</span>
             <span className="block mt-2">Your body remembers this place.</span>
             {show.visits > 0 && (
-              <span className="block mt-4 text-slate-300/50 text-xs">
+              <span className="block mt-4 text-slate-300/80 text-xs">
                 visit {show.visits + 1}
               </span>
             )}

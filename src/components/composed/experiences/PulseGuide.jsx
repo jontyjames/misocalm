@@ -107,7 +107,7 @@ export default function PulseGuide() {
               <span className="block">Welcome back.</span>
               <span className="block mt-2">Your heart remembers.</span>
               {state.visits > 0 && (
-                <span className="block mt-4 text-slate-300/50 text-xs">
+                <span className="block mt-4 text-slate-300/80 text-xs">
                   visit {state.visits + 1}
                 </span>
               )}
@@ -150,7 +150,7 @@ export default function PulseGuide() {
             opacity: 0,
             animation: 'fadeIn 0.610s ease-out 0.377s forwards',
           }}
-          className="flex items-center gap-1 text-slate-500/50 text-xs font-light tracking-wider hover:text-slate-400/70 transition-colors"
+          className="flex items-center gap-1 py-4 px-4 text-slate-300/80 text-xs font-light tracking-wider hover:text-white transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           leave
@@ -206,18 +206,18 @@ export default function PulseGuide() {
           <div
             style={{
               position: 'fixed',
-              bottom: 26,
+              bottom: 10,
               left: 0,
               right: 0,
               zIndex: 5,
               display: 'flex',
               justifyContent: 'center',
-              gap: 26,
+              gap: 6,
             }}
           >
             <button
               onClick={handleJournal}
-              className="text-slate-300/60 text-xs font-light tracking-widest
+              className="py-4 px-[10px] text-slate-300/80 text-xs font-light tracking-widest
                          hover:text-slate-200/90 transition-colors"
               style={{ transition: 'color 0.377s ease' }}
             >
@@ -225,7 +225,7 @@ export default function PulseGuide() {
             </button>
             <button
               onClick={handleReturn}
-              className="text-slate-300/60 text-xs font-light tracking-widest
+              className="py-4 px-[10px] text-slate-300/80 text-xs font-light tracking-widest
                          hover:text-slate-200/90 transition-colors"
               style={{ transition: 'color 0.377s ease' }}
             >

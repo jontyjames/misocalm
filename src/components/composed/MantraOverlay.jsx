@@ -10,7 +10,8 @@
 
 'use client';
 
-import { useRef, useMemo, useEffect, useCallback } from 'react';
+import { useRef, useId, useMemo, useEffect, useCallback } from 'react';
+import { X } from 'lucide-react';
 import { useFocusTrap } from '@/hooks';
 import { SACRED_PATTERNS } from '@/lib/sacredPatterns';
 
@@ -33,6 +34,7 @@ const ANIMATIONS = [
 
 export default function MantraOverlay({ mantra, visible, onClose }) {
   const containerRef = useRef(null);
+  const textId = useId();
   useFocusTrap(containerRef, visible);
 
   /* Dismiss on ESC key */
@@ -70,7 +72,9 @@ export default function MantraOverlay({ mantra, visible, onClose }) {
     <div
       ref={containerRef}
       role="dialog"
+      aria-modal="true"
       aria-label="Mantra"
+      aria-describedby={textId}
       className="fixed inset-0 z-[60] flex items-center justify-center px-8"
       onClick={onClose}
       style={{
@@ -79,6 +83,17 @@ export default function MantraOverlay({ mantra, visible, onClose }) {
         animation: 'fadeIn 377ms ease-out',
       }}
     >
+      {/* A way out for anyone who can't tap the backdrop or press Escape */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close"
+        className="absolute z-10 right-[10px] w-11 h-11 flex items-center justify-center rounded-full text-slate-300 hover:text-white transition-colors duration-[144ms]"
+        style={{ top: 'calc(env(safe-area-inset-top, 0px) + 10px)' }}
+      >
+        <X className="w-5 h-5" aria-hidden="true" />
+      </button>
+
       {/* Subtle radial glow behind everything */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -102,6 +117,7 @@ export default function MantraOverlay({ mantra, visible, onClose }) {
 
       {/* Mantra text - the star */}
       <p
+        id={textId}
         className="relative z-10 text-xl text-white/90 text-center leading-relaxed max-w-md"
         style={{
           fontFamily: "'Josefin Sans', sans-serif",

@@ -21,6 +21,7 @@ export default function Modal({
   isOpen,
   onClose,
   title,
+  label,
   children,
   size = 'md',
   showClose = true,
@@ -64,6 +65,7 @@ export default function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : label}
         className={`
           relative w-[calc(100%-2rem)] ${sizes[size]}
           bg-slate-900 border border-slate-800
@@ -83,7 +85,7 @@ export default function Modal({
                 onClick={onClose}
                 aria-label="Close"
                 className="
-                  p-2 rounded-lg text-slate-500
+                  p-3 -m-1 rounded-lg text-slate-400
                   hover:text-white hover:bg-slate-800
                   transition-colors
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60

@@ -188,7 +188,7 @@ export default function GroundingGuide() {
             opacity: 0,
             animation: 'fadeIn 0.610s ease-out 0.377s forwards',
           }}
-          className="flex items-center gap-1 text-slate-400/40 text-xs font-light tracking-wider hover:text-slate-300/60 transition-colors"
+          className="flex items-center gap-1 py-4 px-4 text-slate-300/80 text-xs font-light tracking-wider hover:text-white transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           leave
@@ -267,11 +267,11 @@ export default function GroundingGuide() {
 
       {/* Play mode controls */}
       {playing && (
-        <div style={{ position: 'fixed', bottom: 'clamp(26px, 5vh, 42px)', left: 0, right: 0, zIndex: 8, display: 'flex', justifyContent: 'center', gap: 26 }}>
+        <div style={{ position: 'fixed', bottom: 'clamp(10px, 3vh, 26px)', left: 0, right: 0, zIndex: 8, display: 'flex', justifyContent: 'center', gap: 6 }}>
           {revealedCount > 15 && (
-            <button onClick={handlePlayUndo} className="text-slate-300/50 text-xs font-light tracking-widest hover:text-slate-200/80 transition-colors">undo</button>
+            <button onClick={handlePlayUndo} className="py-4 px-[10px] text-slate-300/80 text-xs font-light tracking-widest hover:text-slate-200/80 transition-colors">undo</button>
           )}
-          <button onClick={() => setPlaying(false)} className="text-slate-300/60 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors">done</button>
+          <button onClick={() => setPlaying(false)} className="py-4 px-[10px] text-slate-300/80 text-xs font-light tracking-widest hover:text-slate-200/90 transition-colors">done</button>
         </div>
       )}
 

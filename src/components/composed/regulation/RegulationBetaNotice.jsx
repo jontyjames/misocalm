@@ -26,7 +26,7 @@ export default function RegulationBetaNotice() {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={dismiss} size="sm" showClose={false}>
+    <Modal isOpen={isOpen} onClose={dismiss} size="sm" showClose={false} label="Still being built">
       <div className="flex flex-col items-center text-center">
         <div
           className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/10"

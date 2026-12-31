@@ -11,18 +11,18 @@ import { CRISIS_LINES, CRISIS_TEXT_LINE } from '@/lib/crisisLines';
 
 export default function CrisisModal({ isOpen, onContinue, onGetSupport, onClose }) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="md" showClose={false}>
+    <Modal isOpen={isOpen} onClose={onClose} size="md" showClose={false} label="Support is here">
       <div className="text-center py-4">
         <div className="w-16 h-16 rounded-full bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto mb-4">
-          <Heart className="w-8 h-8 text-rose-400" />
+          <Heart aria-hidden="true" className="w-8 h-8 text-rose-400" />
         </div>
 
-        <h3
+        <h2
           className="text-xl text-white mb-3"
           style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
         >
           We're here for you
-        </h3>
+        </h2>
 
         <p className="text-slate-300 font-light mb-6 text-sm leading-relaxed">
           You're going through something really difficult right now.
@@ -39,14 +39,14 @@ export default function CrisisModal({ isOpen, onContinue, onGetSupport, onClose 
                 className={`flex items-center justify-center gap-2 w-full min-h-[44px] rounded-xl border font-light transition-colors ${
                   i === 0
                     ? 'py-3 text-sm bg-rose-500/20 border-rose-500/30 text-rose-300 hover:bg-rose-500/30'
-                    : 'py-2.5 text-xs bg-rose-500/10 border-rose-500/20 text-rose-300/80 hover:bg-rose-500/20'
+                    : 'py-2.5 text-sm bg-rose-500/10 border-rose-500/20 text-rose-300 hover:bg-rose-500/20'
                 }`}
               >
                 <Phone className={i === 0 ? 'w-4 h-4' : 'w-3.5 h-3.5'} />
                 {line.label}
               </a>
             ))}
-            <p className="text-xs text-slate-400 font-light text-center pt-1">
+            <p className="text-sm text-slate-300 font-light text-center pt-1">
               {CRISIS_TEXT_LINE}
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function CrisisModal({ isOpen, onContinue, onGetSupport, onClose 
           {/* Continue without support */}
           <button
             onClick={onContinue}
-            className="w-full text-sm text-slate-400 hover:text-white transition-colors font-light py-3"
+            className="w-full text-sm text-slate-300 hover:text-white transition-colors font-light py-3"
           >
             Let me breathe through this
           </button>
