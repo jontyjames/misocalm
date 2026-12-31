@@ -39,7 +39,7 @@ export default function ComingSoonSection() {
                 <div className="flex items-center gap-2 mb-1">
                   <h3 className="text-slate-300 font-light text-sm">{tool.title}</h3>
                   <span
-                    className="shrink-0 px-2 py-0.5 rounded-full text-[9px] font-light text-violet-300 border border-violet-500/20"
+                    className="shrink-0 px-2 py-0.5 rounded-full text-xs font-light text-violet-300 border border-violet-500/20"
                     style={{ background: 'rgba(139,92,246,0.1)' }}
                   >
                     soon

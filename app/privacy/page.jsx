@@ -3,7 +3,7 @@ import { SUPPORT_EMAIL } from '@/lib/constants';
 
 export default function PrivacyPage() {
   return (
-    <div className="px-6 py-8 pb-32 max-w-2xl mx-auto" style={{ animation: 'fadeIn 0.61s ease-out' }}>
+    <main id="main-content" className="px-6 py-8 pb-32 max-w-2xl mx-auto" style={{ animation: 'fadeIn 0.61s ease-out' }}>
       <div className="flex items-center gap-3 mb-8">
         <BackButton />
         <h1
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
           </ul>
           <p className="mt-3 text-sm text-slate-200 font-light leading-relaxed">
             To request data deletion, reach out to{' '}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-indigo-400 hover:text-indigo-300 transition-colors">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-indigo-300 underline underline-offset-2 hover:text-indigo-200 transition-colors">
               {SUPPORT_EMAIL}
             </a>
           </p>
@@ -120,7 +120,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg text-white font-light mb-3">Contact</h2>
           <p className="text-sm text-slate-200 font-light leading-relaxed">
             If you have any questions about this policy or your data, please reach out to us at{' '}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-indigo-400 hover:text-indigo-300 transition-colors">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-indigo-300 underline underline-offset-2 hover:text-indigo-200 transition-colors">
               {SUPPORT_EMAIL}
             </a>
           </p>
@@ -132,6 +132,6 @@ export default function PrivacyPage() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

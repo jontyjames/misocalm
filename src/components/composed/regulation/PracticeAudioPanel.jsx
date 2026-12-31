@@ -45,7 +45,7 @@ export default function PracticeAudioPanel({ practice }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center" style={{ gap: PHI_SCALE[1] }}>
               <p className="text-sm text-white">{primaryAsset.title}</p>
-              <span className="rounded-full border border-white/[0.1] px-2 py-1 text-[11px] font-light text-slate-300">
+              <span className="rounded-full border border-white/[0.1] px-2 py-1 text-xs font-light text-slate-300">
                 {STATUS_LABELS[primaryAsset.status]}
               </span>
             </div>
@@ -87,7 +87,7 @@ export default function PracticeAudioPanel({ practice }) {
                   <Icon className="h-4 w-4 shrink-0 text-slate-400" />
                   <span className="truncate">{asset.title}</span>
                 </span>
-                <span className="shrink-0 text-[11px] font-light text-slate-500">
+                <span className="shrink-0 text-xs font-light text-slate-400">
                   {asset.durationSec}s
                 </span>
               </div>

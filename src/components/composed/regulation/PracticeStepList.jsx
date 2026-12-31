@@ -16,11 +16,11 @@ export default function PracticeStepList({ steps, activeIndex }) {
                 ? 'border-cyan-300/40 bg-cyan-300/[0.08] text-white'
                 : isDone
                   ? 'border-white/[0.08] bg-white/[0.04] text-slate-300'
-                  : 'border-white/[0.06] bg-white/[0.02] text-slate-500'
+                  : 'border-white/[0.06] bg-white/[0.02] text-slate-400'
             }`}
           >
             <div className="flex items-start" style={{ gap: PHI_SCALE[1] }}>
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/[0.12] text-[11px]">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/[0.12] text-xs">
                 {isDone ? <Check className="h-3 w-3" /> : index + 1}
               </span>
               <span className="text-sm font-light leading-relaxed">{step}</span>

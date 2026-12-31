@@ -11,7 +11,7 @@ export default function EmergencyStepCard({ activeIndex, onSelect }) {
           <p className="text-sm text-white">{activeStep.title}</p>
           <p className="mt-1 text-xs font-light leading-relaxed text-slate-400">{activeStep.cue}</p>
         </div>
-        <span className="shrink-0 text-xs font-light text-slate-500">
+        <span className="shrink-0 text-xs font-light text-slate-400">
           {activeIndex + 1}/{EMERGENCY_PROTOCOL_STEPS.length}
         </span>
       </div>

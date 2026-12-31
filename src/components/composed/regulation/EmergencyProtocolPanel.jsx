@@ -109,7 +109,7 @@ export default function EmergencyProtocolPanel({ onOpen, onComplete }) {
 
         <button
           onClick={resetPhrases}
-          className="inline-flex items-center text-left text-xs font-light text-slate-500 transition-colors duration-[144ms] hover:text-slate-300"
+          className="inline-flex items-center min-h-[44px] text-left text-xs font-light text-slate-400 transition-colors duration-[144ms] hover:text-slate-300"
           style={{ gap: PHI_SCALE[1] }}
         >
           <RotateCcw className="h-3 w-3" />

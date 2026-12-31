@@ -39,7 +39,7 @@ export default function TorusCards({
     <div inert={!cardsVisible} className="mx-auto flex flex-col" style={{ width: 'calc(100vw - 84px)', maxWidth: 540 }}>
       {/* Section 1: all voices in this module */}
       <div style={{ marginBottom: PHI_SCALE[4] }}>
-        <div style={{ ...MONO, fontSize: 11, color: 'rgba(0,255,65,0.35)', marginBottom: PHI_SCALE[1], opacity: cardsVisible ? 1 : 0, transition: 'opacity 377ms ease' }}>
+        <div style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.65)', marginBottom: PHI_SCALE[1], opacity: cardsVisible ? 1 : 0, transition: 'opacity 377ms ease' }}>
           {allDone ? 'read again' : 'this module'}
         </div>
         <div className="flex flex-col" style={{ gap: PHI_SCALE[1] }}>
@@ -55,12 +55,12 @@ export default function TorusCards({
               >
                 <div className="flex items-center justify-between">
                   <span style={{ ...JOSEFIN, fontSize: 16, color: read ? 'rgba(0,255,65,0.6)' : '#00ff41' }}>{voice.name}</span>
-                  <span style={{ ...MONO, fontSize: 11, color: 'rgba(0,255,65,0.2)' }}>
+                  <span style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.65)' }}>
                     {read ? 'read' : voice.duration}
                   </span>
                 </div>
                 <div style={{ marginTop: PHI_SCALE[0] }}>
-                  <span style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.5)' }}>{voice.description}</span>
+                  <span style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.65)' }}>{voice.description}</span>
                 </div>
               </button>
             );
@@ -71,7 +71,7 @@ export default function TorusCards({
       {/* Section 2: other unfinished modules */}
       {!allDone && unfinishedModules.length > 0 && (
         <div>
-          <div style={{ ...MONO, fontSize: 11, color: 'rgba(0,255,65,0.35)', marginBottom: PHI_SCALE[1], opacity: cardsVisible ? 1 : 0, transition: 'opacity 377ms ease' }}>
+          <div style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.65)', marginBottom: PHI_SCALE[1], opacity: cardsVisible ? 1 : 0, transition: 'opacity 377ms ease' }}>
             {!allDone ? 'or explore something new' : 'other modules'}
           </div>
           <div className="flex flex-col" style={{ gap: PHI_SCALE[1] }}>
@@ -86,10 +86,10 @@ export default function TorusCards({
                 >
                   <div className="flex items-center justify-between">
                     <span style={{ ...JOSEFIN, fontSize: 15, color: 'rgba(0,255,65,0.8)' }}>{mod.title}</span>
-                    <span style={{ ...MONO, fontSize: 10, color: 'rgba(0,255,65,0.3)' }}>{progress.read}/3 explored</span>
+                    <span style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.65)' }}>{progress.read}/3 explored</span>
                   </div>
                   <div style={{ marginTop: PHI_SCALE[0] }}>
-                    <span style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.4)' }}>{mod.description}</span>
+                    <span style={{ ...MONO, fontSize: 12, color: 'rgba(0,255,65,0.65)' }}>{mod.description}</span>
                   </div>
                 </button>
               );
@@ -105,7 +105,7 @@ export default function TorusCards({
           marginTop: PHI_SCALE[3],
           ...MONO,
           fontSize: 12,
-          color: 'rgba(0,255,65,0.5)',
+          color: 'rgba(0,255,65,0.65)',
           opacity: cardsVisible ? 1 : 0,
           transition: 'opacity 377ms ease 144ms',
           background: 'none',
@@ -123,7 +123,7 @@ export default function TorusCards({
             marginTop: PHI_SCALE[3],
             ...MONO,
             fontSize: 12,
-            color: allDone ? '#00ff41' : 'rgba(0,255,65,0.4)',
+            color: allDone ? '#00ff41' : 'rgba(0,255,65,0.65)',
             textShadow: allDone ? '0 0 6px rgba(0,255,65,0.5)' : 'none',
             textAlign: 'center',
             opacity: cardsVisible ? 1 : 0,

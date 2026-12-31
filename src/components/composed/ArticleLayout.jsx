@@ -68,12 +68,12 @@ export default function ArticleLayout({ children, slug }) {
           {/* Related articles */}
           {related.length > 0 && (
             <section className="mt-16 pt-8 border-t border-white/[0.06]">
-              <h3
+              <h2
                 className="text-lg text-white mb-6"
                 style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
               >
                 Keep reading
-              </h3>
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {related.map((article) => (
                   <Link key={article.slug} href={`/learn/${article.slug}`} className="block group">
@@ -92,12 +92,12 @@ export default function ArticleLayout({ children, slug }) {
                         }}
                       />
                       <div className="relative">
-                        <h4
+                        <h3
                           className="text-sm text-white mb-1 group-hover:text-indigo-200 transition-colors duration-[233ms]"
                           style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
                         >
                           {article.title}
-                        </h4>
+                        </h3>
                         <span className="text-xs text-slate-400 font-light">
                           {article.readingTime} read
                         </span>

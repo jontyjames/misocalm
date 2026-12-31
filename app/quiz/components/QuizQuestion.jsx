@@ -22,14 +22,14 @@ export default function QuizQuestion({ question, onAnswer }) {
       className="w-full max-w-sm mx-auto"
       style={{ animation: 'fadeInUp 377ms ease-out' }}
     >
-      <h2
+      <h1
         ref={focusOnMount}
         tabIndex={-1}
         className="text-xl sm:text-2xl text-white text-center mb-8 leading-relaxed"
         style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
       >
         {question.question}
-      </h2>
+      </h1>
 
       <div className="space-y-3">
         {question.options.map((option, i) => (

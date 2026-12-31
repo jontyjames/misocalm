@@ -87,7 +87,6 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: 'cover',
   themeColor: '#0f172a',
 }
@@ -152,9 +151,9 @@ export default function RootLayout({ children }) {
               <NavProvider>
                 <ErrorBoundary>
                   <AnalyticsTracker />
-                  <main id="main-content" className="w-full">
+                  <div className="w-full">
                     {children}
-                  </main>
+                  </div>
                 </ErrorBoundary>
               </NavProvider>
             </PremiumProvider>

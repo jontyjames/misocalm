@@ -69,7 +69,7 @@ export default function TimerSetup({
         <button
           onClick={() => setShowGuide(!showGuide)}
           aria-expanded={showGuide}
-          className="flex items-center gap-1.5 text-sm font-light text-slate-400 hover:text-slate-200 transition-colors mt-6 mb-2"
+          className="flex items-center gap-1.5 min-h-[44px] text-sm font-light text-slate-300 hover:text-white transition-colors mt-3"
         >
           <ChevronDown
             className="w-3.5 h-3.5 transition-transform duration-[144ms]"

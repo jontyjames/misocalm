@@ -32,7 +32,7 @@ export default function QuizClient() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
+    <main id="main-content" className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
       {phase === 'intro' && (
         <QuizIntro onStart={handleStart} />
       )}
@@ -56,6 +56,6 @@ export default function QuizClient() {
           <QuizShare />
         </div>
       )}
-    </div>
+    </main>
   );
 }

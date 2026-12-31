@@ -65,7 +65,7 @@ export default function SoundSupportPanel({ onComplete }) {
           <ol className="mt-4 grid gap-2">
             {selectedMode.steps.map((step, index) => (
               <li key={step} className="flex items-start text-xs font-light leading-relaxed text-slate-300" style={{ gap: PHI_SCALE[1] }}>
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-indigo-300/25 text-[10px] text-indigo-100">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-indigo-300/25 text-xs text-indigo-100">
                   {index + 1}
                 </span>
                 <span>{step}</span>

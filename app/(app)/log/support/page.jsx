@@ -124,7 +124,7 @@ export default function SupportPage() {
                   <option.icon className={`w-6 h-6 ${option.iconColor}`} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-white font-light text-base">{option.title}</h3>
+                  <h2 className="text-white font-light text-base">{option.title}</h2>
                   <p className="text-sm text-slate-300 font-light truncate">{option.description}</p>
                 </div>
               </div>

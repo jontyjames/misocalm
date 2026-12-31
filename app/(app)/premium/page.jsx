@@ -97,7 +97,7 @@ function PremiumContent() {
       {/* Back */}
       <button
         onClick={() => router.push(ROUTES.DASHBOARD)}
-        className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors duration-[233ms] mb-10"
+        className="self-start flex items-center gap-2 min-h-[44px] -mt-3 text-slate-300 hover:text-white transition-colors duration-[233ms] mb-7"
       >
         <ChevronLeft className="w-4 h-4" />
         <span className="text-sm font-light">Back</span>
@@ -146,7 +146,7 @@ function PremiumContent() {
                 <Icon className="w-5 h-5 text-violet-400" />
               </div>
               <div>
-                <h3 className="text-white font-light mb-0.5">{label}</h3>
+                <h2 className="text-white font-light mb-0.5">{label}</h2>
                 <p className="text-sm text-slate-300 font-light">{description}</p>
               </div>
             </div>

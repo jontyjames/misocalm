@@ -7,7 +7,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { useScrollReveal } from '@/hooks';
+import { useReducedMotion, useScrollReveal } from '@/hooks';
 import { FIBONACCI_TIMING } from '@/lib/constants';
 
 export default function AnimatedCounter({
@@ -20,6 +20,7 @@ export default function AnimatedCounter({
 }) {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.3 });
   const [displayValue, setDisplayValue] = useState(0);
+  const prefersReduced = useReducedMotion();
 
   const animate = useCallback(() => {
     const start = performance.now();
@@ -38,8 +39,10 @@ export default function AnimatedCounter({
   }, [value, duration]);
 
   useEffect(() => {
-    if (isVisible) animate();
-  }, [isVisible, animate]);
+    if (!isVisible) return;
+    if (prefersReduced) setDisplayValue(Number(value));
+    else animate();
+  }, [isVisible, prefersReduced, value, animate]);
 
   return (
     <span ref={ref} className={className}>

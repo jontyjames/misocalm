@@ -187,6 +187,24 @@ html[data-welcome] [data-dashboard-content] { opacity: 0 !important; }
   box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 0 6px rgba(99, 102, 241, 0.5);
 }
 
+/* Always show where the keyboard is, even where a component hides its outline */
+:is(a, button, input, textarea, select, summary, [role="button"], [role="slider"]):focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+/* Full-screen tap areas: keep the outline inside the screen */
+[role="button"]:focus-visible {
+  outline-offset: -6px;
+}
+/* The slider thumb already shows its place, so ring the whole track */
+input[type="range"]:focus-visible {
+  outline-offset: 6px;
+}
+/* Headings only take focus so the next words are read out */
+:is(h1, h2)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Safe area for mobile */
 .safe-area-top {
   padding-top: env(safe-area-inset-top);
@@ -539,6 +557,7 @@ html[data-welcome] [data-dashboard-content] { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

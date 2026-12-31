@@ -122,7 +122,7 @@ export default function EducationCard({ mod, voicesRead, isComplete, index }) {
             fontFamily: 'var(--font-mono), monospace',
             fontWeight: 300,
             fontSize: 20,
-            color: 'rgba(0,255,65,0.4)',
+            color: 'rgba(0,255,65,0.65)',
             lineHeight: 1,
             marginBottom: PHI_SCALE[0],
             animation: prefersReduced || isComplete ? 'none' : 'terminalBlink 1.597s step-end infinite',
@@ -144,7 +144,7 @@ export default function EducationCard({ mod, voicesRead, isComplete, index }) {
         <p
           className="text-xs font-light line-clamp-2"
           style={{
-            color: 'rgba(0,255,65,0.5)',
+            color: 'rgba(0,255,65,0.65)',
             marginBottom: PHI_SCALE[0],
           }}
         >
@@ -154,7 +154,7 @@ export default function EducationCard({ mod, voicesRead, isComplete, index }) {
           <span
             className="text-xs flex items-center"
             style={{
-              color: 'rgba(0,255,65,0.35)',
+              color: 'rgba(0,255,65,0.65)',
               gap: PHI_SCALE[0],
             }}
           >
@@ -165,8 +165,8 @@ export default function EducationCard({ mod, voicesRead, isComplete, index }) {
             style={{
               fontFamily: 'var(--font-mono), monospace',
               fontWeight: 300,
-              fontSize: 10,
-              color: isComplete ? '#00ff41' : 'rgba(0,255,65,0.3)',
+              fontSize: 12,
+              color: isComplete ? '#00ff41' : 'rgba(0,255,65,0.65)',
               textShadow: isComplete ? '0 0 10px rgba(0,255,65,0.4)' : 'none',
             }}
           >

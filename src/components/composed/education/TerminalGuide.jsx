@@ -187,7 +187,7 @@ export default function TerminalGuide({ module }) {
                 fontFamily: 'var(--font-mono), monospace',
                 fontWeight: 300,
                 fontSize: 12,
-                color: 'rgba(0,255,65,0.4)',
+                color: 'rgba(0,255,65,0.65)',
                 animation: 'fadeIn 610ms ease forwards',
               }}
             >

@@ -156,7 +156,7 @@ export default function WelcomePage() {
         </div>
       )}
 
-      <div className="absolute z-10 left-0 right-0 text-center flex flex-col items-center gap-3 transition-all duration-[377ms] ease-in-out" style={{ top: showSignIn || signInSent ? 'calc(28% + 7rem)' : 'calc(28% + 12.5rem)' }}>
+      <div className="absolute z-10 left-0 right-0 text-center flex flex-col items-center gap-3 transition-all duration-[377ms] ease-in-out" style={{ top: showSignIn || signInSent ? 'calc(28% + 11rem)' : 'calc(28% + 12.5rem)' }}>
 
         {/* App name — fades in after intro */}
         <h1

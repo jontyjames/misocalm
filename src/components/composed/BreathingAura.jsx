@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { useReducedMotion } from '@/hooks';
 
 const INHALE_PHASES = ['INHALE', 'INHALE_1', 'INHALE_2'];
 const HOLD_PHASES = ['HOLD', 'HOLD_IN', 'HOLD_OUT'];
@@ -28,6 +29,7 @@ function phaseOpacity(phase, isActive) {
 }
 
 export default function BreathingAura({ phase, isActive, breathScale = 1, shape = 'circle', children }) {
+  const prefersReduced = useReducedMotion();
   const [ripples, setRipples] = useState([]);
   const rippleId = useRef(0);
   const prevPhase = useRef(phase);
@@ -36,6 +38,7 @@ export default function BreathingAura({ phase, isActive, breathScale = 1, shape 
   useEffect(() => {
     if (prevPhase.current === phase) return;
     prevPhase.current = phase;
+    if (prefersReduced) return;
 
     const id = rippleId.current++;
     setRipples(prev => {
@@ -48,7 +51,7 @@ export default function BreathingAura({ phase, isActive, breathScale = 1, shape 
     }, 2584);
 
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [phase, prefersReduced]);
 
   const color = phaseColor(phase);
   const bloomOpacity = phaseOpacity(phase, isActive);
@@ -119,7 +122,7 @@ export default function BreathingAura({ phase, isActive, breathScale = 1, shape 
       />
 
       {/* Particle Drift */}
-      {Array.from({ length: PARTICLE_COUNT }, (_, i) => {
+      {!prefersReduced && Array.from({ length: PARTICLE_COUNT }, (_, i) => {
         const isViolet = i % 2 === 0;
         const pc = isViolet ? VIOLET : CYAN;
         const radius = BASE_ORBIT_RADIUS + (i * 3) + particleOrbitOffset;

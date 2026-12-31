@@ -87,7 +87,7 @@ export default function RegulationPracticeClient({ practiceId }) {
       <div className="min-h-screen px-6 py-6" style={{ animation: 'fadeIn 0.377s ease-out' }}>
         <button
           onClick={() => router.push(backRoute)}
-          className="mb-6 flex items-center text-sm font-light text-slate-400 transition-colors duration-[144ms] hover:text-white"
+          className="-mt-3 mb-3 flex items-center min-h-[44px] text-sm font-light text-slate-300 transition-colors duration-[144ms] hover:text-white"
           style={{ gap: PHI_SCALE[1] }}
         >
           <ArrowLeft className="h-4 w-4" />

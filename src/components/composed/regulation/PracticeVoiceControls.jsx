@@ -70,7 +70,7 @@ export default function PracticeVoiceControls({ transcript }) {
       </div>
 
       {!supported && (
-        <p className="mt-3 text-[11px] font-light leading-relaxed text-slate-500">
+        <p className="mt-3 text-xs font-light leading-relaxed text-slate-400">
           Voice playback is not available in this test browser. The transcript still works.
         </p>
       )}

@@ -183,7 +183,7 @@ export default function DashboardPage() {
                 {getDailyMessage()}
               </p>
               <p
-                className="text-sm text-indigo-300/70 font-light italic mt-3"
+                className="text-sm text-indigo-300 font-light italic mt-3"
                 style={{ animation: 'fadeIn 2.584s ease-out' }}
               >
                 {getDailyAffirmation()}
@@ -213,7 +213,7 @@ export default function DashboardPage() {
 
             <a
               href={ROUTES.RESOURCES}
-              className="text-slate-400/70 text-xs font-light tracking-wider hover:text-slate-300 transition-colors mt-6"
+              className="inline-flex items-center min-h-[44px] text-slate-300 text-sm font-light tracking-wider hover:text-white transition-colors mt-3"
               style={{ transition: 'color 0.377s ease' }}
             >
               crisis support and resources

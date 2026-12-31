@@ -37,9 +37,9 @@ export default function NavLogoGem({ onTap }) {
         }}
       >
         <img
-          src="/icons/MisoCalm-logo-v1.png"
+          src="/icons/MisoCalm-logo-v1.webp"
           alt="MisoCalm"
-          className="w-10 h-10"
+          className="w-[40px] h-[40px]"
           style={{
             filter: 'drop-shadow(0 0 8px rgba(139,92,246,0.4)) drop-shadow(0 0 16px rgba(99,102,241,0.2))',
           }}

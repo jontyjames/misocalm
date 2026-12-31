@@ -66,13 +66,13 @@ function NavItem({ href, icon: Icon, label, isActive }) {
       aria-current={isActive ? 'page' : undefined}
       className={`
         relative flex items-center justify-center
-        w-11 h-11 rounded-full
+        w-[44px] h-[44px] rounded-full
         transition-colors duration-[144ms]
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900
         ${isActive ? 'text-cyan-400' : 'text-slate-300 hover:text-white'}
       `}
     >
-      <Icon className="w-5 h-5" />
+      <Icon className="w-[20px] h-[20px]" aria-hidden="true" />
       {isActive && (
         <span
           className="absolute -bottom-1.5 rounded-full"
@@ -155,7 +155,7 @@ export default memo(function Navigation() {
         aria-label="Main navigation"
       >
         <div
-          className={`flex items-center justify-center gap-2 rounded-full border overflow-visible backdrop-blur-2xl`}
+          className={`flex items-center justify-center gap-[8px] rounded-full border overflow-visible backdrop-blur-2xl`}
           style={{
             padding: '6px 10px',
             borderColor: 'rgba(255,255,255,0.18)',
@@ -175,7 +175,7 @@ export default memo(function Navigation() {
           ))}
 
           {/* Centre logo gem */}
-          <div className="mx-2">
+          <div className="mx-[8px]">
             <NavLogoGem onTap={openMantra} />
           </div>
 

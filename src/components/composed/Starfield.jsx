@@ -94,7 +94,6 @@ export default memo(function Starfield({ count = 37 }) {
             animationDelay: star.delay,
             animationDuration: star.duration,
             transform: prefersReduced ? 'none' : `translateY(calc(var(--scroll-y) * ${star.depth} * -0.03px))`,
-            willChange: prefersReduced ? 'auto' : 'transform',
           }}
         />
       ))}

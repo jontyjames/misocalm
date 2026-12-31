@@ -16,9 +16,9 @@ export default function Logo({ size = 'md', showText = false }) {
   return (
     <div className="flex items-center gap-3">
       <img
-        src="/icons/MisoCalm-logo-v1.png"
+        src="/icons/MisoCalm-logo-v1.webp"
         alt="MisoCalm"
-        className={`${s.img} ${s.glow} brightness-110`}
+        className={`${s.img} ${s.glow} object-contain brightness-110`}
       />
 
       {showText && (

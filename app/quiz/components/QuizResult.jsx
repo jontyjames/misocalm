@@ -19,7 +19,7 @@ export default function QuizResult({ result }) {
       style={{ animation: 'fadeIn 610ms ease-out' }}
     >
       {/* Result heading */}
-      <h2
+      <h1
         ref={focusOnMount}
         tabIndex={-1}
         className={`text-2xl sm:text-3xl text-white text-center mb-8 leading-relaxed ${category.glow ? 'text-purple-200' : ''}`}
@@ -30,7 +30,7 @@ export default function QuizResult({ result }) {
         }}
       >
         {category.heading}
-      </h2>
+      </h1>
 
       {/* Result paragraphs */}
       <div className="space-y-4 mb-10">

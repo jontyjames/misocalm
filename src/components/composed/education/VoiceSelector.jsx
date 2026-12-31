@@ -147,8 +147,8 @@ export default function VoiceSelector({ module, visits, onSelect, moduleTitle, r
                   <span
                     style={{
                       ...MONO,
-                      fontSize: 11,
-                      color: 'rgba(0,255,65,0.3)',
+                      fontSize: 12,
+                      color: 'rgba(0,255,65,0.65)',
                     }}
                   >
                     read
@@ -160,7 +160,7 @@ export default function VoiceSelector({ module, visits, onSelect, moduleTitle, r
                   style={{
                     ...MONO,
                     fontSize: 12,
-                    color: 'rgba(0,255,65,0.5)',
+                    color: 'rgba(0,255,65,0.65)',
                   }}
                 >
                   {voice.description}
@@ -168,8 +168,8 @@ export default function VoiceSelector({ module, visits, onSelect, moduleTitle, r
                 <span
                   style={{
                     ...MONO,
-                    fontSize: 11,
-                    color: 'rgba(0,255,65,0.2)',
+                    fontSize: 12,
+                    color: 'rgba(0,255,65,0.65)',
                   }}
                 >
                   {voice.duration}
@@ -187,7 +187,7 @@ export default function VoiceSelector({ module, visits, onSelect, moduleTitle, r
             marginTop: PHI_SCALE[3],
             ...MONO,
             fontSize: 12,
-            color: voicesRead === 3 ? '#00ff41' : 'rgba(0,255,65,0.4)',
+            color: voicesRead === 3 ? '#00ff41' : 'rgba(0,255,65,0.65)',
             textShadow: voicesRead === 3 ? '0 0 6px rgba(0,255,65,0.5)' : 'none',
             opacity: cardsVisible ? 1 : 0,
             transition: 'opacity 377ms ease 144ms',

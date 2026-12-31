@@ -19,7 +19,7 @@ export default function GuideContent({ guide }) {
     : {};
 
   return (
-    <div className="min-h-screen flex flex-col items-center px-6 py-12 sm:py-16">
+    <main id="main-content" className="min-h-screen flex flex-col items-center px-6 py-12 sm:py-16">
       <div className="w-full max-w-lg">
 
         {/* Header */}
@@ -188,7 +188,7 @@ export default function GuideContent({ guide }) {
           </p>
         </section>
       </div>
-    </div>
+    </main>
   );
 }
 

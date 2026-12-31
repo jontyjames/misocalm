@@ -35,7 +35,7 @@ export default function BreathworkCheckIn({ userId, fromBreathwork = false, sour
     >
       <button
         onClick={() => router.push(backRoute)}
-        className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors duration-[233ms] mb-10"
+        className="self-start flex items-center gap-2 min-h-[44px] -mt-3 text-slate-300 hover:text-white transition-colors duration-[233ms] mb-7"
       >
         <ChevronLeft className="w-4 h-4" />
         <span className="text-sm font-light">Back</span>

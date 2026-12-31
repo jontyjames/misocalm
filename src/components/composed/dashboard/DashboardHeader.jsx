@@ -14,7 +14,7 @@ export default function DashboardHeader({ profileName }) {
     <div className="flex items-center justify-between">
       <div className="flex items-end gap-2">
         <img
-          src="/icons/MisoCalm-logo-v1.png"
+          src="/icons/MisoCalm-logo-v1.webp"
           alt="MisoCalm"
           className="w-5 h-5 translate-y-[-3px]"
         />

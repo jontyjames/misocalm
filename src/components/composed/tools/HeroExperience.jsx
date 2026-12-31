@@ -17,10 +17,10 @@ import CANVAS_MAP from '@/components/composed/experiences/mini/canvasMap';
 
 // Label text colour matched to solfeggio frequency
 const EXPERIENCE_LABEL_COLORS = {
-  grounding: 'text-cyan-300/70',
-  mandala: 'text-violet-300/70',
-  pulse: 'text-indigo-300/70',
-  impermanence: 'text-violet-300/70',
+  grounding: 'text-cyan-300',
+  mandala: 'text-violet-300',
+  pulse: 'text-indigo-300',
+  impermanence: 'text-violet-300',
 };
 
 export default function HeroExperience() {
@@ -35,7 +35,7 @@ export default function HeroExperience() {
 
   const Canvas = CANVAS_MAP[heroExp.id];
   const solfeggio = EXPERIENCE_SOLFEGGIO[heroExp.id] || 'violet';
-  const labelColor = EXPERIENCE_LABEL_COLORS[heroExp.id] || 'text-violet-300/70';
+  const labelColor = EXPERIENCE_LABEL_COLORS[heroExp.id] || 'text-violet-300';
 
   return (
     <Card
