@@ -33,7 +33,7 @@ export default function Input({
       )}
       <div className="relative">
         {Icon && (
-          <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
         )}
         <input
           id={inputId}
@@ -47,7 +47,7 @@ export default function Input({
           aria-describedby={error ? errorId : undefined}
           className={`
             w-full px-4 py-3 rounded-xl text-base font-light
-            bg-slate-800/50 text-white placeholder-slate-500
+            bg-slate-800/50 text-white placeholder-slate-400
             border transition-all duration-[144ms]
             ${Icon ? 'pl-11' : ''}
             ${error
@@ -61,7 +61,7 @@ export default function Input({
         />
       </div>
       {error && (
-        <span id={errorId} className="text-xs text-rose-400 font-light" role="alert">{error}</span>
+        <span id={errorId} className="text-xs text-rose-300 font-light" role="alert">{error}</span>
       )}
     </div>
   );
@@ -103,7 +103,7 @@ Input.Textarea = function Textarea({
         aria-describedby={error ? errorId : undefined}
         className={`
           w-full px-4 py-3 rounded-xl text-base font-light
-          bg-slate-800/50 text-white placeholder-slate-500
+          bg-slate-800/50 text-white placeholder-slate-400
           border transition-all duration-[144ms] resize-none
           ${error
             ? 'border-rose-500/50 focus:border-rose-400'
@@ -115,7 +115,7 @@ Input.Textarea = function Textarea({
         {...props}
       />
       {error && (
-        <span id={errorId} className="text-xs text-rose-400 font-light" role="alert">{error}</span>
+        <span id={errorId} className="text-xs text-rose-300 font-light" role="alert">{error}</span>
       )}
     </div>
   );
@@ -174,7 +174,7 @@ Input.Select = function Select({
         ))}
       </select>
       {error && (
-        <span id={errorId} className="text-xs text-rose-400 font-light" role="alert">{error}</span>
+        <span id={errorId} className="text-xs text-rose-300 font-light" role="alert">{error}</span>
       )}
     </div>
   );

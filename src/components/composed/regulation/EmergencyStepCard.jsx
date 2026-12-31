@@ -16,17 +16,22 @@ export default function EmergencyStepCard({ activeIndex, onSelect }) {
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-5" style={{ gap: PHI_SCALE[1] }}>
+      <div className="grid grid-cols-5" style={{ gap: PHI_SCALE[1] }}>
         {EMERGENCY_PROTOCOL_STEPS.map((step, index) => (
           <button
             key={step.title}
             type="button"
             aria-label={`Go to ${step.title}`}
+            aria-current={index === activeIndex ? 'step' : undefined}
             onClick={() => onSelect(index)}
-            className={`h-2 rounded-full transition-all duration-[233ms] ${
-              index <= activeIndex ? 'bg-slate-200' : 'bg-slate-700'
-            }`}
-          />
+            className="h-11 flex items-center"
+          >
+            <span
+              className={`block h-2 w-full rounded-full transition-all duration-[233ms] ${
+                index <= activeIndex ? 'bg-slate-200' : 'bg-slate-600'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

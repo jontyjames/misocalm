@@ -37,7 +37,7 @@ export default function TimerSetup({
     <div className="min-h-screen flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-        <button onClick={onBack} aria-label="Go back" className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors">
+        <button onClick={onBack} aria-label="Go back" className="p-3 -ml-3 text-slate-400 hover:text-white transition-colors">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <h1 className="text-white font-light">{tool.title}</h1>
@@ -68,6 +68,7 @@ export default function TimerSetup({
         {/* How to use */}
         <button
           onClick={() => setShowGuide(!showGuide)}
+          aria-expanded={showGuide}
           className="flex items-center gap-1.5 text-sm font-light text-slate-400 hover:text-slate-200 transition-colors mt-6 mb-2"
         >
           <ChevronDown

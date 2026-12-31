@@ -249,7 +249,7 @@ export default function DeeperProcessing() {
           aria-label="Your reflection"
           rows={5}
           autoFocus
-          className="w-full px-4 py-3 rounded-xl text-sm font-light bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-400 focus:border-violet-500/50 focus:outline-none resize-none mb-6"
+          className="w-full px-4 py-3 rounded-xl text-base font-light bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-400 focus:border-violet-500/50 focus:outline-none resize-none mb-6"
         />
 
         {/* Progress indicator */}
@@ -266,7 +266,7 @@ export default function DeeperProcessing() {
 
         {/* Error display */}
         {saveError && (
-          <p className="text-sm text-rose-400 font-light mb-4">{saveError}</p>
+          <p role="alert" className="text-sm text-rose-300 font-light mb-4">{saveError}</p>
         )}
 
         {/* Actions */}
@@ -274,7 +274,7 @@ export default function DeeperProcessing() {
           <button
             onClick={saveAndExit}
             disabled={saving}
-            className="text-sm text-slate-300 hover:text-slate-200 transition-colors font-light"
+            className="min-h-[44px] text-sm text-slate-300 hover:text-slate-200 transition-colors font-light"
           >
             {saving ? 'Saving gently...' : "That's enough for now"}
           </button>
@@ -282,7 +282,7 @@ export default function DeeperProcessing() {
           <button
             onClick={handleNext}
             disabled={saving}
-            className="px-6 py-2.5 rounded-full text-sm font-light bg-violet-500/20 border border-violet-500/40 text-violet-300 hover:bg-violet-500/30 transition-all duration-[233ms]"
+            className="px-6 py-2.5 min-h-[44px] rounded-full text-sm font-light bg-violet-500/20 border border-violet-500/40 text-violet-300 hover:bg-violet-500/30 transition-all duration-[233ms]"
           >
             {currentPrompt < prompts.length - 1 ? 'Next' : (saving ? 'Saving gently...' : 'Finish')}
           </button>

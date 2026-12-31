@@ -9,13 +9,13 @@
 import { Starfield } from '@/components/composed';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 
-function CosmicErrorFallback({ error, reset }) {
+function CosmicErrorFallback({ reset }) {
   return (
     <div role="alert" aria-live="assertive" className="min-h-screen flex items-center justify-center p-6">
       <div className="max-w-sm text-center">
         <p className="text-xl text-white mb-3" style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}>Something went wrong</p>
         <p className="text-sm text-slate-400 font-light mb-6">
-          {error?.message || 'An unexpected error occurred'}
+          Nothing you shared is lost. Take a breath, then try again.
         </p>
         <button
           onClick={reset}
@@ -40,11 +40,11 @@ export default function CosmicLayout({ children }) {
       <Starfield />
 
       <div className="relative z-10 min-h-screen flex justify-center safe-area-top">
-        <div className="w-full sm:max-w-md min-h-screen relative">
+        <main id="main-content" className="w-full sm:max-w-md min-h-screen relative">
           <ErrorBoundary fallback={(props) => <CosmicErrorFallback {...props} />}>
             {children}
           </ErrorBoundary>
-        </div>
+        </main>
       </div>
     </div>
   );

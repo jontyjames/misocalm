@@ -77,7 +77,8 @@ export default function ProfilePage() {
       link.click();
       URL.revokeObjectURL(url);
     } catch (error) {
-      setExportError(error.message || 'Could not export your data');
+      console.error('Export failed:', error);
+      setExportError("We couldn't gather your data just now. Please try again in a moment.");
     } finally {
       setExporting(false);
     }
@@ -229,7 +230,7 @@ export default function ProfilePage() {
         </button>
 
         {exportError && (
-          <div className="mb-8 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+          <div role="alert" className="mb-8 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
             <p className="text-sm text-rose-300 font-light">{exportError}</p>
           </div>
         )}
@@ -264,7 +265,7 @@ export default function ProfilePage() {
           <Link href={ROUTES.PRIVACY} className="text-xs text-indigo-400 hover:text-indigo-300 font-light transition-colors">
             Privacy Policy
           </Link>
-          <span className="text-slate-600">|</span>
+          <span className="text-slate-600" aria-hidden="true">|</span>
           <Link href={ROUTES.TERMS} className="text-xs text-indigo-400 hover:text-indigo-300 font-light transition-colors">
             Terms of Service
           </Link>

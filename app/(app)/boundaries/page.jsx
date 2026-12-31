@@ -119,6 +119,7 @@ export default function BoundariesPage() {
               {/* Section Header */}
               <button
                 onClick={() => setExpandedSection(expandedSection === section ? null : section)}
+                aria-expanded={expandedSection === section}
                 className="w-full flex items-center justify-between p-4 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-slate-600 transition-colors group"
               >
                 <span className="text-white font-light">{section}</span>
@@ -140,7 +141,8 @@ export default function BoundariesPage() {
                       <Card key={id} padding="p-4">
                         <button
                           onClick={() => setExpandedScript(isExpanded ? null : id)}
-                          className="w-full flex items-center justify-between text-left focus:outline-none group/script"
+                          aria-expanded={isExpanded}
+                          className="w-full flex items-center justify-between text-left min-h-[44px] group/script"
                         >
                           <span className="text-white font-light">{script.title}</span>
                           {isExpanded ? (

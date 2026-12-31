@@ -10,7 +10,7 @@ export default function BackButton({ href = ROUTES.HOME }) {
     <button
       onClick={() => router.push(href)}
       aria-label="Go back"
-      className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors"
+      className="p-3 -ml-3 text-slate-400 hover:text-white transition-colors"
     >
       <ArrowLeft className="w-5 h-5" />
     </button>

@@ -71,8 +71,9 @@ export default function OnboardingTriggerSelector({ onComplete }) {
             <button
               key={trigger}
               onClick={() => toggleTrigger(trigger)}
+              aria-pressed={isSelected}
               className={`
-                px-4 py-2.5 rounded-full text-sm font-light transition-all duration-[233ms]
+                px-4 py-2.5 min-h-[44px] rounded-full text-sm font-light transition-all duration-[233ms]
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60
                 ${isSelected
                   ? 'bg-indigo-500/30 border border-indigo-400/50 text-white shadow-[0_0_12px_rgba(99,102,241,0.2)]'
@@ -89,7 +90,7 @@ export default function OnboardingTriggerSelector({ onComplete }) {
         {!showCustomInput && (
           <button
             onClick={() => setShowCustomInput(true)}
-            className="px-4 py-2.5 rounded-full text-sm font-light transition-all duration-[233ms]
+            className="px-4 py-2.5 min-h-[44px] rounded-full text-sm font-light transition-all duration-[233ms]
               bg-slate-800/20 border border-dashed border-slate-700/50 text-slate-300
               hover:border-slate-600 hover:text-slate-300 flex items-center gap-1.5"
           >
@@ -112,7 +113,7 @@ export default function OnboardingTriggerSelector({ onComplete }) {
               aria-label="Add a sound you recognise"
               maxLength={50}
               autoFocus
-              className="flex-1 bg-slate-800/50 border border-slate-700/50 rounded-full px-4 py-2.5
+              className="flex-1 min-w-0 bg-slate-800/50 border border-slate-700/50 rounded-full px-4 py-2.5
                 text-base text-white font-light placeholder-slate-500 focus:outline-none
                 focus:border-indigo-500/50 transition-colors"
             />
@@ -120,7 +121,7 @@ export default function OnboardingTriggerSelector({ onComplete }) {
               onClick={handleAddCustom}
               disabled={!customTrigger.trim()}
               aria-label="Add custom trigger"
-              className="p-2.5 rounded-full bg-indigo-500/30 border border-indigo-400/50 text-white
+              className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-indigo-500/30 border border-indigo-400/50 text-white
                 hover:bg-indigo-500/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <Plus className="w-4 h-4" />
@@ -128,14 +129,14 @@ export default function OnboardingTriggerSelector({ onComplete }) {
             <button
               onClick={() => { setShowCustomInput(false); setCustomTrigger(''); setInputError(null); }}
               aria-label="Cancel"
-              className="p-2.5 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400
+              className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400
                 hover:text-white transition-all"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
           {inputError && (
-            <p className="text-xs text-slate-300 font-light mt-2 text-center">{inputError}</p>
+            <p role="alert" className="text-sm text-slate-300 font-light mt-2 text-center">{inputError}</p>
           )}
         </div>
       )}

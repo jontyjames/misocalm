@@ -5,6 +5,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { API_TIMEOUT } from '@/lib/constants';
+import { sendCodeMessage, verifyCodeMessage } from '@/lib/authErrorCopy';
 
 // Initialize Supabase client
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -224,12 +225,12 @@ export const auth = {
           return { error: null, warning: error.message };
         }
         // Real errors: surface to the user
-        return { error: error.message || 'Could not send code. Please try again.' };
+        return { error: sendCodeMessage(error.message) };
       }
       return { error: null };
     } catch (error) {
       console.warn('OTP send issue:', error.message);
-      return { error: error.message || 'Could not send code. Please try again.' };
+      return { error: sendCodeMessage(error.message) };
     }
   },
 
@@ -269,7 +270,7 @@ export const auth = {
       return { data, error: null };
     } catch (error) {
       console.error('Auth verify OTP error:', error);
-      return { data: null, error: error.message || 'Invalid code' };
+      return { data: null, error: verifyCodeMessage(error.message) };
     }
   },
 

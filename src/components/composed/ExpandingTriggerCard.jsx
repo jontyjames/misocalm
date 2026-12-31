@@ -64,7 +64,7 @@ export default function ExpandingTriggerCard({
           <button
             onClick={() => onRemove(name)}
             aria-label={`Remove ${name}`}
-            className="p-2.5 -m-1.5 text-slate-400 hover:text-white transition-colors duration-[233ms]"
+            className="p-3.5 -m-2.5 text-slate-400 hover:text-white transition-colors duration-[233ms]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -82,8 +82,9 @@ export default function ExpandingTriggerCard({
           aria-valuemin={0}
           aria-valuemax={10}
           aria-valuenow={intensity}
+          aria-valuetext={`${intensity}, ${MISOPHONIA_LEVELS[intensity]?.label}`}
           className="w-full h-1.5 rounded-full appearance-none cursor-pointer
-            [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4
+            [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6
             [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-md
             [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:cursor-pointer"
           style={{

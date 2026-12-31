@@ -26,7 +26,7 @@ const variants = {
     hover:bg-rose-500/30 hover:border-rose-400/50
   `,
   disabled: `
-    bg-slate-900/30 border border-slate-800 text-slate-600 cursor-not-allowed
+    bg-slate-900/30 border border-slate-800 text-slate-400 cursor-not-allowed
   `,
 };
 

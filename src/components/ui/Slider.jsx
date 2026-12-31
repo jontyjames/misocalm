@@ -44,6 +44,7 @@ export default function Slider({
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={value}
+          aria-valuetext={leftLabel && rightLabel ? `${value}, from ${leftLabel} to ${rightLabel}` : undefined}
           className="
             w-full h-2 rounded-full appearance-none cursor-pointer
             bg-slate-800

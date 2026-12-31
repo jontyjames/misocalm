@@ -52,9 +52,10 @@ export default function TriggerChips({
             <button
               key={value}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => onToggle(value)}
               className={`
-                px-4 py-2.5 rounded-full text-sm font-light
+                px-4 py-2.5 min-h-[44px] rounded-full text-sm font-light
                 border transition-all duration-[233ms]
                 ${isSelected
                   ? 'bg-indigo-500/30 border-indigo-400/50 text-white shadow-[0_0_12px_rgba(99,102,241,0.2)]'

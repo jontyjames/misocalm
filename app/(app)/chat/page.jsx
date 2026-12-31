@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Send } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { usePremiumContext } from '@/context/PremiumContext';
-import { useAuthGuard, useChat } from '@/hooks';
+import { useAuthGuard, useChat, useReducedMotion } from '@/hooks';
 import { Button, Input, PremiumGate } from '@/components/ui';
 import { AppLayout, Logo } from '@/components/composed';
 import { ChatSkeleton } from '@/components/composed/skeletons';
@@ -19,6 +19,7 @@ import MisoModeChips from '@/components/composed/chat/MisoModeChips';
 
 export default function ChatPage() {
   const router = useRouter();
+  const prefersReduced = useReducedMotion();
   const { isAuthenticated, loading: authLoading } = useAuthGuard();
   const { user, profile } = useAuth();
   const {
@@ -41,8 +42,8 @@ export default function ChatPage() {
 
   // Scroll to bottom on new messages
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    messagesEndRef.current?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+  }, [messages, prefersReduced]);
 
   const handleSend = async () => {
     if (!input.trim() || sending) return;
@@ -73,7 +74,8 @@ export default function ChatPage() {
         <div className="flex items-center gap-4 px-4 py-3 border-b border-slate-800">
           <button
             onClick={() => router.push(ROUTES.DASHBOARD)}
-            className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors"
+            aria-label="Go back"
+            className="p-3 -ml-3 text-slate-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -91,7 +93,8 @@ export default function ChatPage() {
         <div className="flex items-center gap-4 px-4 py-3 border-b border-slate-800">
           <button
             onClick={() => router.push(ROUTES.DASHBOARD)}
-            className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors"
+            aria-label="Go back"
+            className="p-3 -ml-3 text-slate-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -108,7 +111,7 @@ export default function ChatPage() {
         <MisoModeChips activeMode={misoMode} onChange={setMisoMode} />
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div role="log" aria-label="Conversation" tabIndex={0} className="flex-1 overflow-y-auto p-4 space-y-4">
           {messages.map((msg) => (
             <div
               key={msg.id || msg.createdAt}
@@ -135,7 +138,8 @@ export default function ChatPage() {
           {sending && (
             <div className="flex justify-start">
               <div className="bg-slate-800 px-4 py-3 rounded-2xl">
-                <div className="flex gap-1">
+                <span className="sr-only">Writing a reply</span>
+                <div className="flex gap-1" aria-hidden="true">
                   <div className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                   <div className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '144ms' }} />
                   <div className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '233ms' }} />
@@ -152,6 +156,7 @@ export default function ChatPage() {
           <div className="flex gap-2">
             <Input
               placeholder="Type a message..."
+              aria-label="Your message"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
@@ -161,6 +166,7 @@ export default function ChatPage() {
               onClick={handleSend}
               disabled={!input.trim() || sending}
               size="icon"
+              aria-label="Send message"
             >
               <Send className="w-5 h-5" />
             </Button>

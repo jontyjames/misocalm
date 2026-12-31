@@ -9,7 +9,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { useReducedMotion } from '@/hooks';
 import { Button, Input } from '@/components/ui';
 import { LetterText, Logo } from '@/components/composed';
 import { WelcomeSkeleton } from '@/components/composed/skeletons';
@@ -24,7 +23,6 @@ const SUBTITLE_DELAY = INTRO_TEXT.length * 0.089 + 0.610;
 export default function WelcomePage() {
   const router = useRouter();
   const { isAuthenticated, hasCompletedOnboarding, profileStatus, loading, sendOtp, verifyOtp } = useAuth();
-  const prefersReduced = useReducedMotion();
   const [introStarted, setIntroStarted] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
@@ -61,7 +59,7 @@ export default function WelcomePage() {
     const { error } = await verifyOtp(signInEmail, signInCode);
     setSignInVerifying(false);
     if (error) {
-      setSignInError('That code didn\'t work. Check your email and try again.');
+      setSignInError(error);
       setSignInCode('');
     }
     // On success, onAuthStateChange fires and redirect happens
@@ -197,7 +195,7 @@ export default function WelcomePage() {
 
             <button
               onClick={() => setShowSignIn(true)}
-              className="block mx-auto mt-5 text-sm text-slate-300 font-light hover:text-white transition-colors"
+              className="block mx-auto mt-3 min-h-[44px] text-sm text-slate-300 font-light hover:text-white transition-colors"
             >
               Already with us? Sign back in
             </button>
@@ -209,6 +207,9 @@ export default function WelcomePage() {
             <Input
               type="email"
               placeholder="Your email address"
+              aria-label="Your email address"
+              autoComplete="email"
+              autoFocus
               value={signInEmail}
               onChange={(e) => setSignInEmail(e.target.value)}
               error={signInError}
@@ -236,6 +237,9 @@ export default function WelcomePage() {
               type="text"
               inputMode="numeric"
               placeholder="6-digit code"
+              aria-label="6-digit code"
+              autoComplete="one-time-code"
+              autoFocus
               value={signInCode}
               onChange={(e) => setSignInCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
               error={signInError}

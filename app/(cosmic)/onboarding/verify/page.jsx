@@ -51,7 +51,13 @@ export default function VerifyPage() {
 
   const handleInput = (index, value) => {
     // Only allow digits
-    const digit = value.replace(/\D/g, '').slice(-1);
+    const digits = value.replace(/\D/g, '');
+    // A phone that fills the code in for you puts all of it in one box
+    if (digits.length >= CODE_LENGTH) {
+      fillCode(digits.slice(0, CODE_LENGTH));
+      return;
+    }
+    const digit = digits.slice(-1);
     const next = [...code];
     next[index] = digit;
     setCode(next);
@@ -78,8 +84,10 @@ export default function VerifyPage() {
   const handlePaste = (e) => {
     e.preventDefault();
     const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, CODE_LENGTH);
-    if (!pasted) return;
+    if (pasted) fillCode(pasted);
+  };
 
+  const fillCode = (pasted) => {
     const next = Array(CODE_LENGTH).fill('');
     pasted.split('').forEach((d, i) => { next[i] = d; });
     setCode(next);
@@ -99,10 +107,11 @@ export default function VerifyPage() {
     const { error } = await verifyOtp(email, token);
 
     if (error) {
-      setLocalError('That code didn\'t work. Check your email and try again.');
+      setLocalError(error);
       setVerifying(false);
       setCode(Array(CODE_LENGTH).fill(''));
-      inputRefs.current[0]?.focus();
+      // The boxes are switched off while checking, so wait for them to come back
+      setTimeout(() => inputRefs.current[0]?.focus(), 34);
     }
     // On success, onAuthStateChange fires and isAuthenticated redirects
   };
@@ -111,8 +120,12 @@ export default function VerifyPage() {
     setResending(true);
     setLocalError(null);
     clearError();
-    await sendOtp(email);
+    const { error } = await sendOtp(email);
     setResending(false);
+    if (error) {
+      setLocalError(error);
+      return;
+    }
     setResent(true);
     setTimeout(() => setResent(false), 2584); // fib-sacred
   };
@@ -150,21 +163,21 @@ export default function VerifyPage() {
         </p>
 
         {/* 6-digit code input */}
-        <div className="flex gap-2 mb-6" onPaste={handlePaste}>
+        <div role="group" aria-label="6-digit code" className="flex justify-center gap-2 mb-6 w-full" onPaste={handlePaste}>
           {code.map((digit, i) => (
             <input
               key={i}
               ref={el => inputRefs.current[i] = el}
               type="text"
               inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={1}
+              autoComplete={i === 0 ? 'one-time-code' : 'off'}
+              maxLength={i === 0 ? CODE_LENGTH : 1}
               value={digit}
               onChange={(e) => handleInput(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               disabled={verifying}
               aria-label={`Digit ${i + 1} of ${CODE_LENGTH}`}
-              className="w-11 h-14 text-center text-base font-light rounded-xl bg-slate-800/50 border border-slate-700/50 text-white focus:border-indigo-500/50 focus:outline-none transition-colors duration-[233ms]"
+              className="w-11 min-w-0 h-14 text-center text-base font-light rounded-xl bg-slate-800/50 border border-slate-700/50 text-white focus:border-indigo-500/50 focus:outline-none transition-colors duration-[233ms]"
               style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
             />
           ))}
@@ -172,6 +185,7 @@ export default function VerifyPage() {
 
         {displayError && (
           <p
+            role="alert"
             className="text-sm text-slate-300 font-light mb-4"
             style={{ animation: `fadeIn ${FIBONACCI_TIMING.flow}ms ease-out` }}
           >
@@ -180,7 +194,7 @@ export default function VerifyPage() {
         )}
 
         {verifying && (
-          <p className="text-sm text-slate-300 font-light">
+          <p role="status" className="text-sm text-slate-300 font-light">
             Checking...
           </p>
         )}
@@ -203,7 +217,7 @@ export default function VerifyPage() {
         </p>
         <button
           onClick={handleUseDifferentEmail}
-          className="text-sm text-slate-400 hover:text-white transition-colors"
+          className="min-h-[44px] text-sm text-slate-300 hover:text-white transition-colors"
         >
           Use a different email
         </button>

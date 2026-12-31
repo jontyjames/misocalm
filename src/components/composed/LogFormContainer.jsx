@@ -37,6 +37,7 @@ export default function LogFormContainer() {
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customTrigger, setCustomTrigger] = useState('');
   const [addedMessage, setAddedMessage] = useState(null);
+  const [customError, setCustomError] = useState(null);
   const [showBody, setShowBody] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
 
@@ -52,7 +53,10 @@ export default function LogFormContainer() {
     const trimmed = customTrigger.trim();
     if (!trimmed) return;
     const result = await addCustomTrigger(trimmed);
-    if (result?.error) return;
+    if (result?.error) {
+      setCustomError(result.error);
+      return;
+    }
     toggleTrigger(trimmed);
     setCustomTrigger('');
     setShowCustomInput(false);
@@ -115,25 +119,25 @@ export default function LogFormContainer() {
               <input
                 type="text"
                 value={customTrigger}
-                onChange={(e) => setCustomTrigger(e.target.value)}
+                onChange={(e) => { setCustomTrigger(e.target.value); setCustomError(null); }}
                 onKeyDown={(e) => e.key === 'Enter' && handleAddCustom()}
                 placeholder="Type a sound..."
                 aria-label="Custom trigger name"
                 maxLength={50}
                 autoFocus
-                className="px-4 py-2 rounded-full text-base font-light bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-500 focus:border-indigo-500/50 focus:outline-none"
+                className="min-w-0 px-4 py-2 rounded-full text-base font-light bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-500 focus:border-indigo-500/50 focus:outline-none"
               />
-              <button onClick={handleAddCustom} aria-label="Add custom trigger" className="p-2 rounded-full bg-indigo-500/30 border border-indigo-400/50 text-white">
+              <button onClick={handleAddCustom} aria-label="Add custom trigger" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-indigo-500/30 border border-indigo-400/50 text-white">
                 <Plus className="w-4 h-4" />
               </button>
-              <button onClick={() => { setShowCustomInput(false); setCustomTrigger(''); }} aria-label="Cancel" className="p-2 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400">
+              <button onClick={() => { setShowCustomInput(false); setCustomTrigger(''); setCustomError(null); }} aria-label="Cancel" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-400">
                 <X className="w-4 h-4" />
               </button>
             </div>
           ) : (
             <button
               onClick={() => setShowCustomInput(true)}
-              className="flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-light"
+              className="min-h-[44px] flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-light"
             >
               <Plus className="w-3.5 h-3.5" />
               Add your own
@@ -141,9 +145,13 @@ export default function LogFormContainer() {
           )}
         </div>
 
+        {customError && (
+          <p role="alert" className="text-sm text-slate-300 font-light text-center mt-2">{customError}</p>
+        )}
+
         {/* Added confirmation */}
         {addedMessage && (
-          <p className="text-sm text-indigo-400 font-light text-center mt-2"
+          <p role="status" className="text-sm text-indigo-400 font-light text-center mt-2"
              style={{ animation: prefersReduced ? 'none' : 'fadeIn 0.377s ease-out' }}>
             {addedMessage}
           </p>
@@ -193,7 +201,8 @@ export default function LogFormContainer() {
       <section className="mb-[26px]">
         <button
           onClick={() => setShowBody(!showBody)}
-          className="flex items-center gap-2 text-sm text-violet-400 hover:text-violet-300 transition-colors font-light"
+          aria-expanded={showBody}
+          className="min-h-[44px] flex items-center gap-2 text-sm text-violet-400 hover:text-violet-300 transition-colors font-light"
         >
           <ChevronDown className={`w-4 h-4 transition-transform duration-[233ms] ${showBody ? 'rotate-180' : ''}`} />
           Notice your body...
@@ -227,7 +236,7 @@ export default function LogFormContainer() {
         ) : (
           <button
             onClick={() => setShowNotes(true)}
-            className="text-sm text-slate-300 hover:text-slate-200 transition-colors font-light"
+            className="min-h-[44px] text-sm text-slate-300 hover:text-slate-200 transition-colors font-light"
           >
             Add a note...
           </button>
@@ -236,7 +245,7 @@ export default function LogFormContainer() {
 
       {/* Error display (slate-300, not alarming) */}
       {error && (
-        <p className="text-sm text-slate-300 font-light mb-4"
+        <p role="alert" className="text-sm text-slate-300 font-light mb-4"
            style={{ animation: prefersReduced ? 'none' : 'fadeIn 0.377s ease-out' }}>
           {typeof error === 'string' ? error : (error.message || 'Something went wrong. Your data is safe.')}
         </p>

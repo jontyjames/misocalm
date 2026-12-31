@@ -6,7 +6,14 @@
  */
 export default function QuizProgress({ current, total = 13 }) {
   return (
-    <div className="flex items-center justify-center gap-2">
+    <div
+      role="progressbar"
+      aria-label={`Question ${current + 1} of ${total}`}
+      aria-valuenow={current + 1}
+      aria-valuemin={1}
+      aria-valuemax={total}
+      className="flex items-center justify-center gap-2"
+    >
       {Array.from({ length: total }, (_, i) => {
         const isDone = i < current;
         const isCurrent = i === current;

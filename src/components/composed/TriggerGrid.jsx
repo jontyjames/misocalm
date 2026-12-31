@@ -25,6 +25,7 @@ export default function TriggerGrid({
           <button
             key={trigger}
             onClick={() => onToggle(trigger)}
+            aria-pressed={isSelected}
             className={`
               p-4 rounded-xl border text-left
               transition-all duration-[144ms]

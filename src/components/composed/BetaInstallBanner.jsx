@@ -117,7 +117,6 @@ export default function BetaInstallBanner() {
         <button
           ref={buttonRef}
           onClick={dismiss}
-          aria-label="Dismiss welcome banner"
           className="w-full py-3 rounded-xl text-sm text-slate-200 font-light transition-all duration-[233ms] border border-white/[0.12] hover:border-white/[0.25]"
           style={{
             background: 'linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)',

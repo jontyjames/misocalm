@@ -202,7 +202,7 @@ export default function PlanPage() {
             </button>
           </div>
           {saveError && (
-            <div className="text-center mt-4">
+            <div role="alert" className="text-center mt-4">
               <p className="text-sm text-slate-300 font-light mb-3">
                 Something went wrong. Please try again.
               </p>

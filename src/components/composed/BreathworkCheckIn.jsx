@@ -80,20 +80,21 @@ export default function BreathworkCheckIn({ userId, fromBreathwork = false, sour
       </div>
 
       <div style={{ marginBottom: '42px' }}>
-        <label className="text-sm font-light text-slate-300 block mb-3">
+        <label htmlFor="body-sensation" className="text-sm font-light text-slate-300 block mb-3">
           What are you noticing in your body?
         </label>
         <textarea
+          id="body-sensation"
           value={bodySensation}
           onChange={(e) => setBodySensation(e.target.value)}
           placeholder="Optional"
           rows={3}
-          className="w-full bg-slate-800 text-slate-200 placeholder-slate-500 rounded-xl p-4 text-sm font-light border border-slate-700 focus:border-indigo-500/40 focus:outline-none transition-colors duration-[233ms] resize-none"
+          className="w-full bg-slate-800 text-slate-200 placeholder-slate-500 rounded-xl p-4 text-base font-light border border-slate-700 focus:border-indigo-500/40 focus:outline-none transition-colors duration-[233ms] resize-none"
         />
       </div>
 
       {error && (
-        <p className="text-sm text-rose-400 font-light mb-4">
+        <p role="alert" className="text-sm text-rose-300 font-light mb-4">
           {typeof error === 'string' ? error : (error.message || 'Something went wrong')}
         </p>
       )}
@@ -120,7 +121,7 @@ export default function BreathworkCheckIn({ userId, fromBreathwork = false, sour
 
         <button
           onClick={() => router.push(backRoute)}
-          className="text-sm text-slate-400 font-light hover:text-slate-300 transition-colors duration-[233ms] py-2"
+          className="text-sm text-slate-400 font-light hover:text-slate-300 transition-colors duration-[233ms] min-h-[44px] py-2"
         >
           Skip for now
         </button>

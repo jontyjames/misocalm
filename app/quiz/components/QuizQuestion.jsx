@@ -1,5 +1,6 @@
 'use client';
 
+import { focusOnMount } from '@/lib/focusOnMount';
 import { useState } from 'react';
 import { SACRED_GLASS_STATIC_CLASSES, sacredGlassStaticStyle, GLASS_HIGHLIGHT_STYLE, PHI_LAYERS_STYLE } from '@/lib/sacredGlass';
 
@@ -22,6 +23,8 @@ export default function QuizQuestion({ question, onAnswer }) {
       style={{ animation: 'fadeInUp 377ms ease-out' }}
     >
       <h2
+        ref={focusOnMount}
+        tabIndex={-1}
         className="text-xl sm:text-2xl text-white text-center mb-8 leading-relaxed"
         style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
       >
@@ -33,6 +36,7 @@ export default function QuizQuestion({ question, onAnswer }) {
           <button
             key={i}
             onClick={() => handleSelect(i, option.score)}
+            aria-pressed={selected === i}
             className={`
               relative w-full text-left p-4 rounded-xl overflow-hidden
               ${SACRED_GLASS_STATIC_CLASSES}

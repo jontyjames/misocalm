@@ -64,7 +64,11 @@ export default function EditTriggersPage() {
       setInputError('Already in your list');
       return;
     }
-    await addCustomTrigger(trimmed);
+    const result = await addCustomTrigger(trimmed);
+    if (result?.error) {
+      setInputError(result.error);
+      return;
+    }
     setCustomTrigger('');
     setShowCustomInput(false);
     setInputError(null);
@@ -122,7 +126,7 @@ export default function EditTriggersPage() {
 
         {/* Error display */}
         {errorMsg && (
-          <p className="text-sm text-slate-300 font-light text-center mb-4"
+          <p role="alert" className="text-sm text-slate-300 font-light text-center mb-4"
              style={{ animation: 'fadeIn 0.377s ease-out' }}>
             {errorMsg}
           </p>
@@ -162,25 +166,26 @@ export default function EditTriggersPage() {
                   onChange={(e) => { setCustomTrigger(e.target.value); setInputError(null); }}
                   onKeyDown={(e) => e.key === 'Enter' && handleAddCustom()}
                   placeholder="Type a trigger..."
+                  aria-label="Add a sound"
                   maxLength={50}
                   autoFocus
-                  className="px-4 py-2 rounded-full text-base font-light bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-400 focus:border-indigo-500/50 focus:outline-none"
+                  className="min-w-0 px-4 py-2 rounded-full text-base font-light bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-400 focus:border-indigo-500/50 focus:outline-none"
                 />
-                <button onClick={handleAddCustom} aria-label="Add custom trigger" className="p-2 rounded-full bg-indigo-500/30 border border-indigo-400/50 text-white">
+                <button onClick={handleAddCustom} aria-label="Add custom trigger" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-indigo-500/30 border border-indigo-400/50 text-white">
                   <Plus className="w-4 h-4" />
                 </button>
-                <button onClick={() => { setShowCustomInput(false); setCustomTrigger(''); setInputError(null); }} aria-label="Cancel" className="p-2 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-300">
+                <button onClick={() => { setShowCustomInput(false); setCustomTrigger(''); setInputError(null); }} aria-label="Cancel" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-300">
                   <X className="w-4 h-4" />
                 </button>
               </div>
               {inputError && (
-                <p className="text-xs text-slate-300 font-light mt-2 text-center">{inputError}</p>
+                <p role="alert" className="text-sm text-slate-300 font-light mt-2 text-center">{inputError}</p>
               )}
             </div>
           ) : (
             <button
               onClick={() => setShowCustomInput(true)}
-              className="flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-light"
+              className="min-h-[44px] flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-light"
             >
               <Plus className="w-3.5 h-3.5" />
               Add your own
@@ -200,7 +205,7 @@ export default function EditTriggersPage() {
             aria-live="polite"
             className={`w-full py-4 rounded-full text-base font-light transition-all duration-[144ms] border-2 ${
               selected.length === 0
-                ? 'border-slate-700 bg-slate-900/30 text-slate-600 cursor-not-allowed'
+                ? 'border-slate-700 bg-slate-900/30 text-slate-400 cursor-not-allowed'
                 : 'border-white/[0.33] hover:border-white/40 bg-primary-cta text-white active:scale-[0.98]'
             }`}
             style={selected.length > 0 ? { boxShadow: '0 0 12px rgba(255,255,255,0.06)' } : undefined}

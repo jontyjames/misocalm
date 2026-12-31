@@ -13,6 +13,7 @@ import { useReducedMotion } from '@/hooks';
 import { Button, ProgressDots } from '@/components/ui';
 import { BreathingCircle, BreathingAura, LetterText } from '@/components/composed';
 import { ROUTES } from '@/lib/constants';
+import { focusOnMount } from '@/lib/focusOnMount';
 import { track, EVENTS } from '@/lib/analytics';
 
 const TOTAL_ONBOARDING_STEPS = 6;
@@ -112,6 +113,8 @@ export default function FirstPracticePage() {
               /* ─── Check-in UI ─── */
               <>
                 <h1
+                  ref={focusOnMount}
+                  tabIndex={-1}
                   className="text-3xl text-white mb-3"
                   style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}
                 >
@@ -120,7 +123,7 @@ export default function FirstPracticePage() {
                 <p className="text-slate-300 font-light mb-2">
                   You just did something good for yourself.
                 </p>
-                <p className="text-cyan-300/70 font-light text-sm mb-10">
+                <p className="text-cyan-300 font-light text-sm mb-10">
                   {cycleCount} rounds completed
                 </p>
 
@@ -161,13 +164,13 @@ export default function FirstPracticePage() {
           /* ─── Practice Screen ─── */
           <div className="flex-1 flex flex-col items-center">
             {/* Header text — fades back when breathing is active */}
-            <div className={`text-center max-w-md w-full transition-opacity duration-[610ms] ${isActive ? 'opacity-40' : 'opacity-100'}`}>
-              <p
+            <div className={`text-center max-w-md w-full transition-opacity duration-[610ms] ${isActive ? 'opacity-60' : 'opacity-100'}`}>
+              <h1
                 className="text-xl text-white leading-relaxed mb-2"
                 style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200, textWrap: 'balance' }}
               >
                 Controlled breathing helps you find calm when sounds feel too much
-              </p>
+              </h1>
               <p className="text-sm text-indigo-300 font-light mb-4 [@media(max-height:780px)]:hidden">
                 So let's try a practice now
               </p>
@@ -243,6 +246,7 @@ export default function FirstPracticePage() {
                 <div className="rounded-xl bg-slate-800/30 border border-slate-700/50 overflow-hidden">
                   <button
                     onClick={() => setShowInstructions(!showInstructions)}
+                    aria-expanded={showInstructions}
                     className="w-full flex items-center justify-between p-4 text-left hover:bg-slate-800/30 transition-colors"
                   >
                     <span className="text-sm text-white font-light">What is 4-7-8 breathing?</span>

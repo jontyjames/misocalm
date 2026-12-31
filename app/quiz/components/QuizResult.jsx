@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { focusOnMount } from '@/lib/focusOnMount';
 import { SACRED_GLASS_PILL_CLASSES, sacredGlassPillStyle } from '@/lib/sacredGlass';
 
 /**
@@ -19,6 +20,8 @@ export default function QuizResult({ result }) {
     >
       {/* Result heading */}
       <h2
+        ref={focusOnMount}
+        tabIndex={-1}
         className={`text-2xl sm:text-3xl text-white text-center mb-8 leading-relaxed ${category.glow ? 'text-purple-200' : ''}`}
         style={{
           fontFamily: "'Josefin Sans', sans-serif",

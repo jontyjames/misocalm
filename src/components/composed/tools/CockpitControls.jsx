@@ -39,15 +39,16 @@ export default function CockpitControls({
     <div>
       {/* Duration — indigo 528Hz */}
       <p className="text-sm font-light text-slate-300 mb-2">Duration</p>
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div role="group" aria-label="Duration" className="flex flex-wrap gap-2 mb-6">
         {TIMER_DURATIONS.map((min) => {
           const selected = duration === min;
           return (
             <button
               key={min}
+              aria-pressed={selected}
               onClick={() => handleSelect(setDuration, min, 'indigo')}
               className={`
-                px-4 py-2 rounded-full text-sm font-light
+                px-4 py-2 min-h-[44px] rounded-full text-sm font-light
                 transition-all duration-[144ms] active:scale-95
                 ${selected
                   ? 'text-indigo-300'
@@ -64,15 +65,16 @@ export default function CockpitControls({
 
       {/* Grace period — cyan 741Hz */}
       <p className="text-sm font-light text-slate-300 mb-2">Grace period</p>
-      <div className="flex gap-2 mb-6">
+      <div role="group" aria-label="Grace period" className="flex gap-2 mb-6">
         {TIMER_REMINDERS.map((min) => {
           const selected = reminder === min;
           return (
             <button
               key={min}
+              aria-pressed={selected}
               onClick={() => handleSelect(setReminder, min, 'cyan')}
               className={`
-                px-4 py-2 rounded-full text-sm font-light
+                px-4 py-2 min-h-[44px] rounded-full text-sm font-light
                 transition-all duration-[144ms] active:scale-95
                 ${selected
                   ? 'text-cyan-300'
@@ -89,12 +91,13 @@ export default function CockpitControls({
 
       {/* Rounds — violet 852Hz */}
       <p className="text-sm font-light text-slate-300 mb-2">Rounds</p>
-      <div className="flex gap-2">
+      <div role="group" aria-label="Rounds" className="flex gap-2">
         {TIMER_ROUNDS.map((n) => {
           const selected = rounds === n;
           return (
             <button
               key={n}
+              aria-pressed={selected}
               onClick={() => handleSelect(setRounds, n, 'violet')}
               className={`
                 w-11 h-11 rounded-full text-sm font-light

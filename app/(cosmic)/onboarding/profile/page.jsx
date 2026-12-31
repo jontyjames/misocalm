@@ -108,6 +108,7 @@ export default function ProfilePage() {
           <Input
             label="First name"
             placeholder="What should we call you?"
+            autoComplete="given-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             error={errors.name}
@@ -117,6 +118,7 @@ export default function ProfilePage() {
             label="Email address"
             type="email"
             placeholder="you@example.com"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             error={errors.email}
@@ -129,13 +131,13 @@ export default function ProfilePage() {
               label="I confirm I am 13 or older"
             />
             {errors.age && (
-              <p className="mt-2 text-xs text-rose-300 font-light">{errors.age}</p>
+              <p role="alert" className="mt-2 text-xs text-rose-300 font-light">{errors.age}</p>
             )}
           </div>
 
           {/* Error message */}
           {(errors.submit || authError) && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+            <div role="alert" className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
               <p className="text-sm text-rose-300">{errors.submit || authError}</p>
             </div>
           )}

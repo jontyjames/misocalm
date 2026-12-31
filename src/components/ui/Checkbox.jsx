@@ -17,7 +17,7 @@ export default function Checkbox({
   return (
     <label
       className={`
-        flex items-center gap-3 cursor-pointer
+        flex items-center gap-3 min-h-[44px] cursor-pointer
         ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
         ${className}
       `}
@@ -28,16 +28,17 @@ export default function Checkbox({
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
           disabled={disabled}
-          className="sr-only"
+          className="peer sr-only"
         />
         <div
           aria-hidden="true"
           className={`
             w-5 h-5 rounded-md border-2 transition-all duration-[144ms]
             flex items-center justify-center
+            peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-400
             ${checked
               ? 'bg-indigo-500 border-indigo-500'
-              : 'bg-transparent border-slate-600 hover:border-slate-500'
+              : 'bg-transparent border-slate-400 hover:border-slate-300'
             }
           `}
         >

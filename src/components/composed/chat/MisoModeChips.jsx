@@ -35,7 +35,8 @@ export default function MisoModeChips({ activeMode, onChange }) {
           <button
             key={mode.id}
             onClick={() => onChange(mode.id)}
-            className={`flex shrink-0 items-center rounded-full border px-3 py-2 text-xs transition-colors duration-[144ms] ${
+            aria-pressed={active}
+            className={`flex shrink-0 items-center rounded-full border px-3 py-2 min-h-[44px] text-xs transition-colors duration-[144ms] ${
               active
                 ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-100'
                 : 'border-slate-700 bg-slate-900/50 text-slate-400 hover:text-white'

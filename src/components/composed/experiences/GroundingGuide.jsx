@@ -125,6 +125,8 @@ export default function GroundingGuide() {
 
   return (
     <div style={{ background: VOID_BLACK, minHeight: '100dvh' }}>
+      {/* The same words, spoken as they change */}
+      <p className="sr-only" role="status">{state.guideText}</p>
       {state.started && composition && (
         <GroundingCanvas composition={composition} revealedCount={revealedCount} />
       )}

@@ -49,6 +49,7 @@ export default function JournalInsights() {
       {/* Why patterns matter */}
       <button
         onClick={() => setShowWhy(!showWhy)}
+        aria-expanded={showWhy}
         className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-700/50 bg-slate-800/30 text-left transition-all duration-[233ms] hover:border-slate-600/50"
       >
         <span className="text-sm text-slate-300 font-light">Why look at patterns?</span>
