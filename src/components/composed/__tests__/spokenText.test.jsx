@@ -1,10 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import BreathAnnouncer from '../BreathAnnouncer';
 import LetterText from '../LetterText';
 import CrisisModal from '../CrisisModal';
 
 describe('what a screen reader hears', () => {
+  beforeAll(() => {
+    window.matchMedia = vi.fn(() => ({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+  });
+
   it('says each breath phase with its length, and nothing when stopped', () => {
     const { rerender } = render(<BreathAnnouncer isActive phase={{ name: 'Hold', duration: 7 }} />);
     expect(screen.getByRole('status')).toHaveTextContent('Hold, 7 seconds');
