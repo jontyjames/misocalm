@@ -148,25 +148,16 @@ export default function PlanPage() {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center">
         {/* Encouragement — letter by letter */}
         <div className="flex items-center justify-center flex-wrap mb-10">
-          {'You showed up for yourself'.split('').map((char, i) => (
-            <span
-              key={i}
-              className={`text-xl sm:text-2xl text-white/80 ${prefersReduced ? '' : 'opacity-0'}`}
-              style={{
-                fontFamily: "'Josefin Sans', sans-serif",
-                fontWeight: 200,
-                textShadow: '0 0 20px rgba(139,92,246,0.4), 0 0 40px rgba(139,92,246,0.15)',
-                animation: prefersReduced ? 'none' : `fadeIn 0.377s ease-out ${0.377 + i * 0.034}s forwards`,
-                width: char === ' ' ? '0.4em' : undefined,
-              }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
+          <LetterText
+            text="You showed up for yourself"
+            className="text-xl sm:text-2xl text-white/80"
+            style={{ textShadow: '0 0 20px rgba(139,92,246,0.4), 0 0 40px rgba(139,92,246,0.15)' }}
+            delay={0.377}
+          />
         </div>
 
         {/* Everything below fades in together after letter animation */}
-          <div className={`transition-opacity duration-[1597ms] ease-in-out ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+          <div inert={!showContent} className={`transition-opacity duration-[1597ms] ease-in-out ${showContent ? 'opacity-100' : 'opacity-0'}`}>
 
           {/* Logo */}
           <div className="mb-10 flex justify-center">

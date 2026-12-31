@@ -36,7 +36,7 @@ export default function TorusCards({
   onExit,
 }) {
   return (
-    <div className="mx-auto flex flex-col" style={{ width: 'calc(100vw - 84px)', maxWidth: 540 }}>
+    <div inert={!cardsVisible} className="mx-auto flex flex-col" style={{ width: 'calc(100vw - 84px)', maxWidth: 540 }}>
       {/* Section 1: all voices in this module */}
       <div style={{ marginBottom: PHI_SCALE[4] }}>
         <div style={{ ...MONO, fontSize: 11, color: 'rgba(0,255,65,0.35)', marginBottom: PHI_SCALE[1], opacity: cardsVisible ? 1 : 0, transition: 'opacity 377ms ease' }}>

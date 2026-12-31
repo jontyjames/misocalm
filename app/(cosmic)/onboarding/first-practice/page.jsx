@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useReducedMotion } from '@/hooks';
 import { Button, ProgressDots } from '@/components/ui';
-import { BreathingCircle, BreathingAura } from '@/components/composed';
+import { BreathingCircle, BreathingAura, LetterText } from '@/components/composed';
 import { ROUTES } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
 
@@ -105,21 +105,8 @@ export default function FirstPracticePage() {
           <div className="flex-1 flex flex-col items-center justify-center text-center">
             {feedbackMessage ? (
               /* ─── Letter-by-letter feedback message ─── */
-              <div className="flex items-center justify-center flex-wrap">
-                {feedbackMessage.split('').map((char, i) => (
-                  <span
-                    key={i}
-                    className={`text-2xl text-white ${prefersReduced ? '' : 'opacity-0'}`}
-                    style={{
-                      fontFamily: "'Josefin Sans', sans-serif",
-                      fontWeight: 200,
-                      animation: prefersReduced ? 'none' : `fadeIn 0.377s ease-out ${i * 0.034}s forwards`,
-                      width: char === ' ' ? '0.4em' : undefined,
-                    }}
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </span>
-                ))}
+              <div role="status" className="flex items-center justify-center flex-wrap">
+                <LetterText text={feedbackMessage} />
               </div>
             ) : (
               /* ─── Check-in UI ─── */
@@ -252,7 +239,7 @@ export default function FirstPracticePage() {
               </div>
 
               {/* 4-7-8 Breathing info with collapsible instructions — hidden during breathwork */}
-              <div className={`relative transition-opacity duration-[610ms] ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+              <div inert={isActive} className={`relative transition-opacity duration-[610ms] ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
                 <div className="rounded-xl bg-slate-800/30 border border-slate-700/50 overflow-hidden">
                   <button
                     onClick={() => setShowInstructions(!showInstructions)}

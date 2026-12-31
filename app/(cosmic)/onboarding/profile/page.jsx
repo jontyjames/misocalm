@@ -11,6 +11,7 @@ import { Lock } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useReducedMotion } from '@/hooks';
 import { Button, Checkbox, Input, ProgressDots } from '@/components/ui';
+import { LetterText } from '@/components/composed';
 import { ROUTES, STORAGE_KEYS } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
 
@@ -73,21 +74,8 @@ export default function ProfilePage() {
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="flex items-center justify-center flex-wrap">
-          {CODE_MESSAGE.split('').map((char, i) => (
-            <span
-              key={i}
-              className={`text-2xl text-white ${prefersReduced ? '' : 'opacity-0'}`}
-              style={{
-                fontFamily: "'Josefin Sans', sans-serif",
-                fontWeight: 200,
-                animation: prefersReduced ? 'none' : `fadeIn 0.377s ease-out ${i * 0.034}s forwards`,
-                width: char === ' ' ? '0.4em' : undefined,
-              }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
+        <div role="status" className="flex items-center justify-center flex-wrap">
+          <LetterText text={CODE_MESSAGE} />
         </div>
       </div>
     );

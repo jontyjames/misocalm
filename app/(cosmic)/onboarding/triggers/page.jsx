@@ -46,21 +46,8 @@ export default function TriggersPage() {
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="flex items-center justify-center flex-wrap">
-          {THANK_YOU_MESSAGE.split('').map((char, i) => (
-            <span
-              key={i}
-              className={`text-2xl text-white ${prefersReduced ? '' : 'opacity-0'}`}
-              style={{
-                fontFamily: "'Josefin Sans', sans-serif",
-                fontWeight: 200,
-                animation: prefersReduced ? 'none' : `fadeIn 0.377s ease-out ${i * 0.034}s forwards`,
-                width: char === ' ' ? '0.4em' : undefined,
-              }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
+        <div role="status" className="flex items-center justify-center flex-wrap">
+          <LetterText text={THANK_YOU_MESSAGE} />
         </div>
       </div>
     );
@@ -73,7 +60,7 @@ export default function TriggersPage() {
         <ProgressDots current={CURRENT_STEP} total={TOTAL_ONBOARDING_STEPS} />
         <button
           onClick={handleSkip}
-          className="text-sm text-slate-300 hover:text-white transition-colors"
+          className="min-h-[44px] -my-3 text-sm text-slate-300 hover:text-white transition-colors"
         >
           Not now
         </button>

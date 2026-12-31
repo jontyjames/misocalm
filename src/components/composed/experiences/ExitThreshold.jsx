@@ -72,6 +72,7 @@ export default function ExitThreshold({ destination, solfeggio = 'cyan', onNavig
 
   return (
     <div
+      role="status"
       style={{
         position: 'fixed',
         inset: 0,
@@ -120,10 +121,11 @@ export default function ExitThreshold({ destination, solfeggio = 'cyan', onNavig
           }}
           className="font-extralight text-slate-200"
         >
+          <span className="sr-only">{text}</span>
           {words.map((word, wi) => {
             const startIdx = words.slice(0, wi).join(' ').length + (wi > 0 ? 1 : 0);
             return (
-              <span key={wi} className="inline-block whitespace-nowrap">
+              <span key={wi} aria-hidden="true" className="inline-block whitespace-nowrap">
                 {word.split('').map((char, ci) => (
                   <span
                     key={ci}

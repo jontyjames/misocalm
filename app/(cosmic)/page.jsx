@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useReducedMotion } from '@/hooks';
 import { Button, Input } from '@/components/ui';
-import { Logo } from '@/components/composed';
+import { LetterText, Logo } from '@/components/composed';
 import { WelcomeSkeleton } from '@/components/composed/skeletons';
 import { ROUTES } from '@/lib/constants';
 import { SACRED_GLASS_PILL_CLASSES, sacredGlassPillStyle, GLASS_HIGHLIGHT_STYLE, PHI_LAYERS_STYLE, torusFlowStyle } from '@/lib/sacredGlass';
@@ -129,21 +129,15 @@ export default function WelcomePage() {
         `}
         style={{ top: '20%' }}
       >
-        {introStarted && INTRO_TEXT.split('').map((char, i) => (
-          <span
-            key={i}
-            className={`text-3xl text-slate-200 ${prefersReduced ? '' : 'opacity-0'}`}
-            style={{
-              fontFamily: "'Josefin Sans', sans-serif",
-              fontWeight: 200,
-              letterSpacing: '0.05em',
-              animation: prefersReduced ? 'none' : `fadeIn 0.610s ease-out ${i * 0.089}s forwards`,
-              width: char === ' ' ? '0.4em' : undefined,
-            }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
+        {introStarted && (
+          <LetterText
+            text={INTRO_TEXT}
+            className="text-3xl text-slate-200"
+            style={{ letterSpacing: '0.05em' }}
+            step={0.089}
+            duration={0.61}
+          />
+        )}
       </div>
 
       {/* "This is a space for you" — letter by letter */}
@@ -155,21 +149,12 @@ export default function WelcomePage() {
           `}
           style={{ top: 'calc(28% + 13rem)' }}
         >
-          {SUBTITLE_TEXT.split('').map((char, i) => (
-            <span
-              key={i}
-              className={`text-3xl text-white/90 ${prefersReduced ? '' : 'opacity-0'}`}
-              style={{
-                fontFamily: "'Josefin Sans', sans-serif",
-                fontWeight: 200,
-                letterSpacing: '0.04em',
-                animation: prefersReduced ? 'none' : `fadeIn 0.377s ease-out ${SUBTITLE_DELAY + i * 0.034}s forwards`,
-                width: char === ' ' ? '0.4em' : undefined,
-              }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
+          <LetterText
+            text={SUBTITLE_TEXT}
+            className="text-3xl text-white/90"
+            style={{ letterSpacing: '0.04em' }}
+            delay={SUBTITLE_DELAY}
+          />
         </div>
       )}
 
@@ -190,7 +175,7 @@ export default function WelcomePage() {
 
         {/* CTA Button — fades in after intro, hidden during sign-in */}
         {!showSignIn && !signInSent && (
-          <div className={`mt-4 transition-all duration-[377ms] ease-in-out delay-[610ms] ${introDone && !transitioning ? 'opacity-100 translate-y-0' : ''} ${!introDone ? 'opacity-0 translate-y-2' : ''} ${transitioning ? 'opacity-0' : ''}`}>
+          <div inert={!introDone || transitioning} className={`mt-4 transition-all duration-[377ms] ease-in-out delay-[610ms] ${introDone && !transitioning ? 'opacity-100 translate-y-0' : ''} ${!introDone ? 'opacity-0 translate-y-2' : ''} ${transitioning ? 'opacity-0' : ''}`}>
             <button
               onClick={() => setTransitioning(true)}
               className={`relative overflow-hidden w-full max-w-[16rem] py-4 px-8 ${SACRED_GLASS_PILL_CLASSES} active:scale-[0.98] cursor-pointer`}
@@ -272,21 +257,8 @@ export default function WelcomePage() {
 
       {/* Sanctuary words - letter by letter */}
       {transitioning && (
-        <div className="absolute z-20 flex items-center justify-center" style={{ top: 'calc(50% + 2rem)' }}>
-          {'Your sanctuary awaits'.split('').map((char, i) => (
-            <span
-              key={i}
-              className={`text-2xl text-white ${prefersReduced ? '' : 'opacity-0'}`}
-              style={{
-                fontFamily: "'Josefin Sans', sans-serif",
-                fontWeight: 200,
-                animation: prefersReduced ? 'none' : `fadeIn 0.377s ease-out ${0.377 + i * 0.034}s forwards`,
-                width: char === ' ' ? '0.5em' : undefined,
-              }}
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </span>
-          ))}
+        <div role="status" className="absolute z-20 flex items-center justify-center flex-wrap" style={{ top: 'calc(50% + 2rem)' }}>
+          <LetterText text="Your sanctuary awaits" delay={0.377} spaceWidth="0.5em" />
         </div>
       )}
 

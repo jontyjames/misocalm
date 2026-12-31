@@ -105,6 +105,7 @@ export default function VoiceSelector({ module, visits, onSelect, moduleTitle, r
 
       {/* Voice cards */}
       <div
+        inert={!cardsVisible}
         className="mx-auto flex flex-col"
         style={{
           width: 'calc(100vw - 84px)',

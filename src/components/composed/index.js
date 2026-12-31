@@ -29,3 +29,4 @@ export { default as TimerDisplay } from './tools/TimerDisplay';
 export { default as TimerPlayer } from './tools/TimerPlayer';
 export { default as BetaInstallBanner } from './BetaInstallBanner';
 export { default as ToolsClient } from './tools/ToolsClient';
+export { default as LetterText } from './LetterText';

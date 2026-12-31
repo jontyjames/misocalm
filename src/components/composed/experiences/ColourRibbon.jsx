@@ -105,6 +105,17 @@ export default function ColourRibbon({ onChange, showHint = false, storageKey = 
     setSavedHue(pos);
   }, [getPosition, setSavedHue]);
 
+  // Arrow keys do what dragging does
+  const handleKeyDown = useCallback((e) => {
+    const step = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const pos = Math.max(0, Math.min(1, position + step));
+    setPosition(pos);
+    setSavedHue(pos);
+    onChange?.(lerpColor(pos));
+  }, [position, setSavedHue, onChange]);
+
   const dotColor = lerpColor(position);
 
   return (
@@ -126,10 +137,10 @@ export default function ColourRibbon({ onChange, showHint = false, storageKey = 
       {/* Hint text */}
       <p
         style={{
-          fontSize: '0.65rem',
+          fontSize: '0.75rem',
           letterSpacing: '0.1em',
           marginBottom: 10,
-          opacity: hintVisible ? 0.4 : 0,
+          opacity: hintVisible ? 0.8 : 0,
           transition: 'opacity 0.987s ease',
           fontFamily: "'Josefin Sans', sans-serif",
           fontWeight: 200,
@@ -142,6 +153,13 @@ export default function ColourRibbon({ onChange, showHint = false, storageKey = 
       {/* Track */}
       <div
         ref={trackRef}
+        role="slider"
+        tabIndex={visible ? 0 : -1}
+        aria-label="Colour"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(position * 100)}
+        onKeyDown={handleKeyDown}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

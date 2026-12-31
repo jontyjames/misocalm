@@ -40,6 +40,7 @@ export default function DeeperClosing({ message, practicesRoute = ROUTES.TOOLS }
             minHeight: '4rem',
           }}
         >
+          <span className="sr-only">{message}</span>
           {(() => {
             const words = message.split(' ');
             let charIndex = 0;
@@ -47,7 +48,7 @@ export default function DeeperClosing({ message, practicesRoute = ROUTES.TOOLS }
               const startIdx = charIndex;
               charIndex += word.length + 1;
               return (
-                <span key={wi} className="inline-block whitespace-nowrap">
+                <span key={wi} aria-hidden="true" className="inline-block whitespace-nowrap">
                   {word.split('').map((char, ci) => (
                     <span
                       key={ci}

@@ -204,6 +204,7 @@ export default function PostLogIntegration() {
             minHeight: '4rem',
           }}
         >
+          <span className="sr-only">{affirmation}</span>
           {(() => {
             const words = affirmation.split(' ');
             let charIndex = 0;
@@ -211,7 +212,7 @@ export default function PostLogIntegration() {
               const startIdx = charIndex;
               charIndex += word.length + 1;
               return (
-                <span key={wi} className="inline-block whitespace-nowrap">
+                <span key={wi} aria-hidden="true" className="inline-block whitespace-nowrap">
                   {word.split('').map((char, ci) => (
                     <span
                       key={ci}

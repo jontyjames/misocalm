@@ -31,11 +31,14 @@ export default function SymmetrySelector({ value = 11, onChange }) {
         opacity: visible ? 1 : 0,
         transition: 'opacity 2.584s ease',
         pointerEvents: visible ? 'auto' : 'none',
+        visibility: visible ? 'visible' : 'hidden',
       }}
     >
       {SYMMETRY_OPTIONS.map((n) => (
         <button
           key={n}
+          aria-label={`${n}-fold pattern`}
+          aria-pressed={n === value}
           onClick={() => onChange?.(n)}
           style={{
             width: 44,
@@ -43,8 +46,8 @@ export default function SymmetrySelector({ value = 11, onChange }) {
             borderRadius: '50%',
             border: `1px solid ${n === value ? 'rgba(165, 180, 252, 0.4)' : 'rgba(148, 163, 184, 0.15)'}`,
             background: n === value ? 'rgba(165, 180, 252, 0.08)' : 'transparent',
-            color: n === value ? '#a5b4fc' : '#64748b',
-            fontSize: '0.7rem',
+            color: n === value ? '#a5b4fc' : '#94a3b8',
+            fontSize: '0.75rem',
             fontFamily: "'Josefin Sans', sans-serif",
             fontWeight: 200,
             cursor: 'pointer',
