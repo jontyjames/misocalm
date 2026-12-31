@@ -25,7 +25,7 @@ describe('EmergencyProtocolPanel', () => {
 
     expect(screen.getByText('Leave if safe')).toBeInTheDocument();
     expect(screen.getByText('1/5')).toBeInTheDocument();
-    expect(screen.getByText('I need a short break.')).toBeInTheDocument();
+    expect(screen.getByText('I need a short break.', { selector: 'p' })).toBeInTheDocument();
   });
 
   it('advances through protocol steps', () => {
@@ -67,10 +67,10 @@ describe('EmergencyProtocolPanel', () => {
       target: { value: 'I need quiet now.' },
     });
 
-    expect(screen.getByText('I need quiet now.')).toBeInTheDocument();
+    expect(screen.getByText('I need quiet now.', { selector: 'p' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Restore starter phrases/i }));
 
-    expect(screen.getByText('I need a short break.')).toBeInTheDocument();
+    expect(screen.getByText('I need a short break.', { selector: 'p' })).toBeInTheDocument();
   });
 });
