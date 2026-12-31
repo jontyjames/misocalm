@@ -216,7 +216,7 @@ export default function GroundingGuide() {
             background: `linear-gradient(to bottom, rgba(${VOID_BLACK_RGB},0.92) 0%, rgba(${VOID_BLACK_RGB},0.7) 50%, rgba(${VOID_BLACK_RGB},0.3) 80%, transparent 100%)`,
           }}
         >
-          <p
+          <p aria-hidden="true"
             style={{
               fontSize: 'clamp(1.4rem, 4vw, 2rem)',
               letterSpacing: '0.08em',

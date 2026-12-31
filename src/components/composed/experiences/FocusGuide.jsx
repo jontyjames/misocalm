@@ -64,6 +64,9 @@ export default function FocusGuide() {
 
   return (
     <div style={{ background: '#030712', minHeight: '100dvh' }}>
+      {/* The same words, spoken as they change */}
+      <p className="sr-only" role="status">{state.guideText}</p>
+
       {/* Canvas */}
       {state.started && (
         <FocusCanvas
@@ -122,7 +125,7 @@ export default function FocusGuide() {
           pointerEvents: 'none',
           background: 'linear-gradient(to bottom, rgba(3,7,18,0.85) 0%, rgba(3,7,18,0.4) 70%, transparent 100%)',
         }}>
-          <p
+          <p aria-hidden="true"
             style={{
               fontSize: 'clamp(1.4rem, 4vw, 2rem)', letterSpacing: '0.08em', textAlign: 'center',
               opacity: state.guideText ? 1 : 0,
@@ -178,8 +181,13 @@ export default function FocusGuide() {
 
       {/* Reduced motion fallback */}
       {prefersReduced && state.started && !state.complete && (
-        <div className="fixed inset-0 z-[1] flex items-center justify-center">
-          <p className="text-slate-400 text-xs font-light tracking-widest">{state.phase}</p>
+        <div className="fixed inset-0 z-[1] pointer-events-none" aria-hidden="true">
+          {state.flashVisible && (
+            <div
+              className="absolute w-[26px] h-[26px] rounded-full bg-cyan-300 -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${state.flashPosition?.x ?? 50}%`, top: `${state.flashPosition?.y ?? 50}%` }}
+            />
+          )}
         </div>
       )}
     </div>

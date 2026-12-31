@@ -6,6 +6,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useMemo } from 'react';
+import BreathAnnouncer from './BreathAnnouncer';
 
 const PHASES = {
   GET_READY: { name: 'Get Ready', duration: 3, countdown: true },
@@ -182,6 +183,7 @@ export default function BreathingBox({
 
   return (
     <div className="flex flex-col items-center">
+      <BreathAnnouncer isActive={isActive} phase={currentPhase} />
       <div
         className="relative"
         style={{ width: size, height: size }}
@@ -222,10 +224,10 @@ export default function BreathingBox({
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center cursor-pointer">
           {isActive ? (
             <>
-              <span className="text-5xl text-white mb-2" style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}>
+              <span aria-hidden="true" className="text-5xl text-white mb-2" style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}>
                 {secondCount}
               </span>
-              <span className={`text-base font-light text-center px-4 ${
+              <span aria-hidden="true" className={`text-base font-light text-center px-4 ${
                 phase === 'GET_READY' ? 'text-amber-300' : 'text-cyan-300'
               }`}>
                 {currentPhase.name}

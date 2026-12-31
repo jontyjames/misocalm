@@ -33,7 +33,7 @@ function ToolHeader({ title, onBack }) {
       <button onClick={onBack} aria-label="Go back" className="p-3 -ml-3 text-slate-400 hover:text-white transition-colors">
         <ArrowLeft className="w-5 h-5" />
       </button>
-      <span className="text-white font-light">{title}</span>
+      <h1 className="text-white font-light">{title}</h1>
       <div className="w-9" />
     </div>
   );
@@ -174,7 +174,7 @@ export default function ToolPage() {
               onBack={handleTimerBack}
               onJournal={handleTimerJournal}
               onReturnHome={handleTimerHome}
-
+              onPracticeAgain={handleTimerBack}
             />
           </div>
         </AppLayout>

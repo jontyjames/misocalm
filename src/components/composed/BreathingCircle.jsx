@@ -6,7 +6,9 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { useReducedMotion } from '@/hooks';
 import { SOLFEGGIO_COLORS } from '@/lib/constants';
+import BreathAnnouncer from './BreathAnnouncer';
 
 const { indigo, violet } = SOLFEGGIO_COLORS;
 
@@ -64,6 +66,7 @@ export default function BreathingCircle({
   const sequence = pattern.sequence;
   const cycleStart = pattern.cycleStart;
 
+  const prefersReduced = useReducedMotion();
   const [phase, setPhase] = useState('GET_READY');
   const [secondCount, setSecondCount] = useState(3);
   const [hasStarted, setHasStarted] = useState(false);
@@ -150,15 +153,18 @@ export default function BreathingCircle({
   // Notify parent of phase changes so it can drive ambient effects
   useEffect(() => {
     if (onPhaseChange) {
-      const currentScale = isActive ? (PHASES[phase]?.scale || 1) : 1;
+      const currentScale = isActive && !prefersReduced ? (PHASES[phase]?.scale || 1) : 1;
       onPhaseChange(phase, currentScale);
     }
-  }, [phase, isActive, onPhaseChange, PHASES]);
+  }, [phase, isActive, onPhaseChange, PHASES, prefersReduced]);
 
   const currentPhase = PHASES[phase];
+  // Less motion: the circle holds still, the words and the count lead the breath
+  const orbScale = isActive && !prefersReduced ? currentPhase.scale : 1;
 
   return (
     <div className="flex flex-col items-center">
+      <BreathAnnouncer isActive={isActive} phase={currentPhase} />
       {/* Circle — soft glowing orb */}
       <div
         className={`
@@ -166,7 +172,7 @@ export default function BreathingCircle({
           flex items-center justify-center
         `}
         style={{
-          transform: isActive ? `scale(${currentPhase.scale})` : 'scale(1)',
+          transform: `scale(${orbScale})`,
           transition: `transform ${currentPhase.transitionMs}ms ease-in-out`,
         }}
       >
@@ -230,10 +236,10 @@ export default function BreathingCircle({
         >
           {isActive ? (
             <>
-              <span className="text-5xl text-white mb-1" style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}>
+              <span aria-hidden="true" className="text-5xl text-white mb-1" style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}>
                 {currentPhase.countdown ? Math.max(1, secondCount) : secondCount}
               </span>
-              <span className={`text-sm font-light text-center px-2 ${phase === 'GET_READY' ? 'text-amber-300' : 'text-cyan-300'}`}>
+              <span aria-hidden="true" className={`text-sm font-light text-center px-2 ${phase === 'GET_READY' ? 'text-amber-300' : 'text-cyan-300'}`}>
                 {currentPhase.name}
               </span>
             </>

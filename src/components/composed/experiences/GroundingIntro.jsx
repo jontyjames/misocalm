@@ -43,6 +43,7 @@ export default function GroundingIntro({ text }) {
       }}
     >
       <p
+        aria-hidden="true"
         style={{
           fontSize: 'clamp(1.8rem, 5vw, 2.6rem)',
           letterSpacing: '0.08em',

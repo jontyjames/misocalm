@@ -64,7 +64,7 @@ export default function TimerPlayer({
       {/* Phase label above circle - "Round X" without obligation framing */}
       {!isComplete && (
         <div className="text-center mb-8 mt-4">
-          <p className="text-lg font-light text-white">
+          <p className="text-lg font-light text-white" role="status">
             {totalRounds > 1 && <><span className="text-cyan-400">Round {currentRound}</span> &middot; </>}
             {phaseLabel}
           </p>

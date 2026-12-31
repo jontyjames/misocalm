@@ -111,9 +111,10 @@ export default function BreathingPlayer({
         >
           <button
             onClick={() => setShowHowTo(!showHowTo)}
-            className="flex items-center text-sm font-light"
+            aria-expanded={showHowTo}
+            className="flex items-center min-h-[44px] -my-3 text-sm font-light"
             style={{
-              color: 'rgba(203,213,225,0.6)',
+              color: 'rgba(203,213,225,0.8)',
               textShadow: '0 0 10px rgba(99,102,241,0.15)',
               gap: PHI_SCALE[0],
               transition: `color ${FIBONACCI_TIMING.shift}ms ease`,
@@ -215,7 +216,7 @@ export default function BreathingPlayer({
             {cycleCount > 0 && (
               <button
                 onClick={onChangeDuration}
-                className="w-full text-sm text-slate-300 hover:text-white font-light"
+                className="w-full min-h-[44px] text-sm text-slate-300 hover:text-white font-light"
                 style={{ transition: `color ${FIBONACCI_TIMING.shift}ms ease` }}
               >
                 Change duration
@@ -228,7 +229,7 @@ export default function BreathingPlayer({
         {isActive && (
           <button
             onClick={() => { setIsActive(false); setCycleCount(0); }}
-            className="text-sm text-slate-400 hover:text-white font-light"
+            className="min-h-[44px] px-6 text-sm text-slate-300 hover:text-white font-light"
             style={{ transition: `color ${FIBONACCI_TIMING.shift}ms ease` }}
           >
             Stop
@@ -244,6 +245,7 @@ export default function BreathingPlayer({
             }}
           >
             <p
+              role="status"
               className="text-cyan-300 text-lg"
               style={{
                 marginBottom: PHI_SCALE[0],

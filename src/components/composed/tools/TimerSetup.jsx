@@ -40,7 +40,7 @@ export default function TimerSetup({
         <button onClick={onBack} aria-label="Go back" className="p-2 -ml-2 text-slate-400 hover:text-white transition-colors">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <span className="text-white font-light">{tool.title}</span>
+        <h1 className="text-white font-light">{tool.title}</h1>
         <div className="w-9" />
       </div>
 

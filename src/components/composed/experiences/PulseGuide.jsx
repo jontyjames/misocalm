@@ -50,6 +50,9 @@ export default function PulseGuide() {
 
   return (
     <div style={{ background: '#030712', minHeight: '100dvh' }}>
+      {/* The same words, spoken as they change */}
+      <p className="sr-only" role="status">{state.guideText}</p>
+
       {/* Canvas always renders */}
       <PulseCanvas
         rhythmData={state.rhythmData}
@@ -174,7 +177,7 @@ export default function PulseGuide() {
           background: 'linear-gradient(to bottom, rgba(3,7,18,0.85) 0%, rgba(3,7,18,0.4) 70%, transparent 100%)',
         }}
       >
-        <p
+        <p aria-hidden="true"
           style={{
             fontSize: 'clamp(1.4rem, 4vw, 2rem)',
             letterSpacing: '0.08em',
