@@ -5,7 +5,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { API_TIMEOUT } from '@/lib/constants';
-import { sendCodeMessage, verifyCodeMessage } from '@/lib/authErrorCopy';
+import { sendCodeMessage, sessionMessage, verifyCodeMessage } from '@/lib/authErrorCopy';
 
 // Initialize Supabase client
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -284,7 +284,7 @@ export const auth = {
       return { session: data.session, error: null };
     } catch (error) {
       console.error('Auth session error:', error);
-      return { session: null, error: error.message || 'Failed to get session' };
+      return { session: null, error: sessionMessage(error.message) };
     }
   },
 

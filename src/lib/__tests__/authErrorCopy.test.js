@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sendCodeMessage, verifyCodeMessage } from '../authErrorCopy';
+import { sendCodeMessage, sessionMessage, verifyCodeMessage } from '../authErrorCopy';
 
 describe('sign-in messages', () => {
   it.each(['Request timed out after 10000ms', 'Failed to fetch', 'Load failed', 'NetworkError'])(
@@ -7,6 +7,7 @@ describe('sign-in messages', () => {
     (raw) => {
       expect(sendCodeMessage(raw)).toMatch(/internet/);
       expect(verifyCodeMessage(raw)).toMatch(/internet/);
+      expect(sessionMessage(raw)).toMatch(/internet/);
     }
   );
 

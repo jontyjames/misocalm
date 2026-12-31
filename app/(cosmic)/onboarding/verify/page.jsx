@@ -11,6 +11,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useReducedMotion } from '@/hooks';
 import { Button, ProgressDots } from '@/components/ui';
 import { Logo } from '@/components/composed';
+import { RESEND_TOO_SOON } from '@/lib/authErrorCopy';
 import { ROUTES, STORAGE_KEYS, FIBONACCI_TIMING } from '@/lib/constants';
 import { track, EVENTS } from '@/lib/analytics';
 
@@ -120,10 +121,11 @@ export default function VerifyPage() {
     setResending(true);
     setLocalError(null);
     clearError();
-    const { error } = await sendOtp(email);
+    const { error, warning } = await sendOtp(email);
     setResending(false);
-    if (error) {
-      setLocalError(error);
+    // A warning means the service asked us to wait, so no new code went out
+    if (error || warning) {
+      setLocalError(error || RESEND_TOO_SOON);
       return;
     }
     setResent(true);
