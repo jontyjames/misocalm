@@ -13,6 +13,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { useReducedMotion } from '@/hooks';
 import { ROUTES } from '@/lib/constants';
+import { spokenGuide } from '@/lib/spokenGuide';
 import { CHECK_IN_SOURCE, buildCheckInRoute, getCheckInOriginFromRouteContext } from '@/lib/checkInContext';
 import { getContextualBackRoute } from '@/lib/routeContext';
 import useFocusState from './useFocusState';
@@ -65,7 +66,7 @@ export default function FocusGuide() {
   return (
     <div style={{ background: '#030712', minHeight: '100dvh' }}>
       {/* The same words, spoken as they change */}
-      <p className="sr-only" role="status">{state.guideText}</p>
+      <p className="sr-only" role="status">{spokenGuide(state.guideText)}</p>
 
       {/* Canvas */}
       {state.started && (
@@ -84,7 +85,7 @@ export default function FocusGuide() {
       {state.started && !state.complete && (
         <div onClick={handleTap} role="button" tabIndex={0}
           aria-label="Tap where the light appears"
-          style={{ position: 'fixed', inset: 0, zIndex: 2, cursor: 'pointer' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 2, cursor: 'pointer', touchAction: 'manipulation' }}
           onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') state.processTap(); }}
         />
       )}
@@ -159,7 +160,7 @@ export default function FocusGuide() {
         <>
           <div onClick={handlePlayTap} role="button" tabIndex={0}
             aria-label="Touch anywhere to create shapes"
-            style={{ position: 'fixed', inset: 0, zIndex: 2, cursor: 'pointer' }}
+            style={{ position: 'fixed', inset: 0, zIndex: 2, cursor: 'pointer', touchAction: 'manipulation' }}
             onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') handlePlayTap({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }); }}
           />
           <p className="text-slate-400 text-xs font-light tracking-widest" style={{

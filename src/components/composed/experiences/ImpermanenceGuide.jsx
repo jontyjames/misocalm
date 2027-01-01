@@ -15,6 +15,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { useMicrophone, useReducedMotion } from '@/hooks';
 import { ROUTES } from '@/lib/constants';
+import { spokenGuide } from '@/lib/spokenGuide';
 import { CHECK_IN_SOURCE, buildCheckInRoute, getCheckInOriginFromRouteContext } from '@/lib/checkInContext';
 import { getContextualBackRoute } from '@/lib/routeContext';
 import SoundCanvas from './SoundCanvas';
@@ -73,7 +74,7 @@ export default function ImpermanenceGuide() {
   return (
     <div style={{ background: '#030712', minHeight: '100dvh' }}>
       {/* The same words, spoken as they change */}
-      <p className="sr-only" role="status">{state.guideText}</p>
+      <p className="sr-only" role="status">{spokenGuide(state.guideText)}</p>
 
       {/* Canvas always renders (starts with just void) */}
       <SoundCanvas

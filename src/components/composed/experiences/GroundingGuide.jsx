@@ -13,6 +13,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { useReducedMotion } from '@/hooks';
 import { ROUTES, VOID_BLACK, VOID_BLACK_RGB } from '@/lib/constants';
+import { spokenGuide } from '@/lib/spokenGuide';
 import { generateComposition, generatePlayLayer } from '@/lib/groundingCompositions';
 import { CHECK_IN_SOURCE, buildCheckInRoute, getCheckInOriginFromRouteContext } from '@/lib/checkInContext';
 import { getContextualBackRoute } from '@/lib/routeContext';
@@ -126,7 +127,7 @@ export default function GroundingGuide() {
   return (
     <div style={{ background: VOID_BLACK, minHeight: '100dvh' }}>
       {/* The same words, spoken as they change */}
-      <p className="sr-only" role="status">{state.guideText}</p>
+      <p className="sr-only" role="status">{spokenGuide(state.guideText)}</p>
       {state.started && composition && (
         <GroundingCanvas composition={composition} revealedCount={revealedCount} />
       )}
@@ -156,6 +157,7 @@ export default function GroundingGuide() {
             inset: 0,
             zIndex: playing ? 6 : 2,
             cursor: 'pointer',
+            touchAction: 'manipulation',
           }}
           role="button"
           tabIndex={0}
