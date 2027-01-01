@@ -15,7 +15,7 @@ function CosmicErrorFallback({ reset }) {
       <div className="max-w-sm text-center">
         <p className="text-xl text-white mb-3" style={{ fontFamily: "'Josefin Sans', sans-serif", fontWeight: 200 }}>Something went wrong</p>
         <p className="text-sm text-slate-400 font-light mb-6">
-          Nothing you shared is lost. Take a breath, then try again.
+          Take a breath, then try again.
         </p>
         <button
           onClick={reset}

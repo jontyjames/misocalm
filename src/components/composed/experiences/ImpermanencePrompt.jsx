@@ -111,7 +111,7 @@ export default function ImpermanencePrompt({ isFirstVisit, visits, onEnter, deni
       </button>
 
       {denied && (
-        <p className="text-rose-300 text-xs font-light mt-4">
+        <p role="alert" className="text-rose-300 text-xs font-light mt-4">
           Microphone access is needed for this experience.
         </p>
       )}

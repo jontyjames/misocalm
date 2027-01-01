@@ -120,7 +120,7 @@ export default function WelcomeArrival({ onComplete, profileName, dayOverride })
       onClick={handleSkip}
       role="button"
       tabIndex={0}
-      aria-label={`${message}. Tap to continue`}
+      aria-label={[message.replace(/\.$/, ''), profileName && `welcome back, ${profileName}`, 'Tap to continue'].filter(Boolean).join('. ')}
       onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') handleSkip(); }}
       style={{
         position: 'fixed',
